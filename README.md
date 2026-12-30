@@ -4,33 +4,40 @@
   <a href="#离线包下载"><strong>下载</strong></a> &nbsp;·&nbsp;
   <a href="#快速部署">部署</a> &nbsp;·&nbsp;
   <a href="#集群准备">集群</a> &nbsp;·&nbsp;
-  <a href="#验收与维护">验收</a> &nbsp;·&nbsp;
-  <a href="https://github.com/miguchn/OpsKit/releases">全部版本 ↗</a>
+  <a href="#验收与维护">维护</a> &nbsp;·&nbsp;
+  <a href="LICENSE">MIT 许可</a>
 </p>
 
-**OpsKit** 将 Redis、Nginx + Keepalived 和 Nacos 分别打成离线包。把需要的包带入内网，运行 `./setup.sh`，按提示填写参数即可。多机部署可从一台服务器通过 SSH 分发，目标服务器无需访问外网。
+**OpsKit** 是面向开发和运维人员的 Linux 离线部署工具集，用于在内网快速搭建中间件和基础服务。
+
+每个组件独立打包，一份 ZIP 适配 `x86_64` 和 `aarch64`。在一台机器上运行 `./setup.sh`，按提示填写参数。部署集群时，脚本可通过 SSH 分发文件并生成各节点配置，目标服务器无需访问外网。
 
 ## 离线包下载
 
-下载前请阅读[免责声明](#免责声明)。按需下载 **ZIP 和 SHA-256 校验文件**，点击组件名查看安装说明。GitHub 自动生成的 `Source code` 不含安装包。
+点击组件名查看安装要求。请下载 **ZIP** 和对应的 **SHA-256** 校验文件。GitHub 的 `Source code` 不含离线包。
 
-| 组件与版本 | 部署模式 | 离线包 | 校验文件 |
-| :--- | :--- | :--- | :--- |
-| [**Redis**](components/redis/安装说明.md)<br>`6.2.21` | 单节点 · 单机六节点 · 三机六节点 | [ZIP · 5.36 MiB](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip) | [SHA-256](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip.sha256) |
-| [**Nginx + Keepalived**](components/nginx-keepalived/安装说明.md)<br>`1.30.9` + `2.4.3` | 单机反向代理 · 双机 VIP 高可用 | [ZIP · 8.40 MiB](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip) | [SHA-256](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip.sha256) |
-| [**Nacos**](components/nacos/安装说明.md)<br>`3.3.1` 修订版 2 | 单机内置 Derby · 三机共享 MySQL | [ZIP · 225.65 MiB](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip) | [SHA-256](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip.sha256) |
+| 组件与版本 | 部署模式 | 下载 |
+| :--- | :--- | :--- |
+| [**Redis**](components/redis/安装说明.md)<br>6.2.21 | 单机 · 单节点或六节点集群<br>三机 · 六节点集群 | [ZIP · 5.36 MiB](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip.sha256) |
+| [**Nginx + Keepalived**](components/nginx-keepalived/安装说明.md)<br>1.30.9 + 2.4.3 | 单机 · HTTP 反向代理<br>双机 · VIP 高可用 | [ZIP · 8.40 MiB](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip.sha256) |
+| [**Nacos**](components/nacos/安装说明.md)<br>3.3.1 · OpsKit 修订版 2 | 单机 · 内置 Derby<br>三机 · 共享 MySQL | [ZIP · 225.65 MiB](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip.sha256) |
+
+[查看全部版本 ↗](https://github.com/miguchn/OpsKit/releases) · [下载前请阅读免责声明](#免责声明)
 
 > [!IMPORTANT]
-> **Nacos 需要 64 位 Java 21 或更高版本**，推荐在各节点预装 Java 21 LTS。修订版 2 已移除内置 JRE，保留完整服务端依赖。分发前会逐台检查 Java，任一节点未通过即停止。[查看 Java 环境要求](components/nacos/安装说明.md#java-环境)
+> **Redis** 仅支持 x86_64 的 CentOS、Ubuntu 和 aarch64 的银河麒麟。<br>
+> **Nacos** 修订版 2 不含 JRE。每台服务器需预装 [64 位 Java 21 或更高版本](components/nacos/安装说明.md#java-环境)，推荐 Java 21 LTS。
 
 ## 快速部署
 
-先核对系统和工具要求，将两个文件放入部署机的**新空目录**。通过可信渠道核对摘要后，展开对应组件并执行命令。校验失败时命令会停止。
+1. 在部署机上备齐 Bash 4+、`ip`、`sha256sum`、`unzip` 及组件依赖。多机部署请先看[集群准备](#集群准备)。
+2. 将 ZIP 和校验文件传入部署机的**同一个新空目录**，通过可信渠道核对 SHA-256 摘要。
+3. 进入该目录，展开下方的组件说明并执行命令。校验或解压失败时，后续命令会停止。
 
 <details open>
 <summary><strong>Redis</strong>　单节点或六节点集群</summary>
 
-适用平台为 x86_64 的 CentOS / Ubuntu 和 aarch64 的银河麒麟。
+单节点启动时需要 `netstat`。默认配置监听所有网卡，请先限制访问来源，并在安装时设置密码。
 
 ```bash
 sha256sum -c redis-6.2.21-offline.zip.sha256 &&
@@ -39,16 +46,17 @@ cd redis &&
 ./setup.sh
 ```
 
-选择 `1` 配置单节点，再运行 `./start.sh`。选择 `2` 或 `3` 部署六节点集群，按提示确认创建。请设置密码并限制访问来源。
+- **单节点**选 `1`，配置完成后执行 `./start.sh`。运行 `./redis-console`，输入 `PING` 应返回 `PONG`。
+- **六节点集群**选 `2`（单机）或 `3`（三机），按提示确认创建。用 [`CLUSTER INFO`](components/redis/安装说明.md#验证与重启) 确认状态为 `ok`、节点数为 `6`、可用槽位为 `16384`。
 
-[Redis 安装说明 →](components/redis/安装说明.md)
+日常停机请逐实例执行 `SHUTDOWN SAVE`。原包的 `stop.sh` 会强制结束进程。
 
 </details>
 
 <details>
 <summary><strong>Nginx + Keepalived</strong>　单机反向代理或双机高可用</summary>
 
-单机默认端口为 `8080`，优先用普通账号。双机或监听低于 1024 的端口需使用 root。
+单机建议用普通账号。双机部署或监听低于 `1024` 的端口需使用 root。Nginx 和 Nacos 控制台默认都监听 `8080`，同机部署时请错开端口。
 
 ```bash
 sha256sum -c nginx-1.30.9-keepalived-2.4.3-offline.zip.sha256 &&
@@ -57,67 +65,61 @@ cd nginx-keepalived &&
 ./setup.sh
 ```
 
-选择 `1` 只启动 Nginx。选择 `2` 进行双机部署，按提示输入对端 IP、VIP、VRID 和上游地址。
+- **单机**选 `1`，填写上游 HTTP 服务的 `IPv4:端口`，多个地址用英文逗号分隔。留空时只提供 `nginx ready` 测试页。运行 `./verify.sh` 检查本机进程和 HTTP 探针。
+- **双机**选 `2`。自动分发后在部署机执行 `./verify.sh --pair`，确认只有一台持有 VIP。[手动分发](components/nginx-keepalived/安装说明.md#安装)时，先在两端分别执行 `./start.sh`，等待约 10 秒再运行 `./verify.sh`，持有标识应分别为 `1` 和 `0`。
 
-[网关安装说明 →](components/nginx-keepalived/安装说明.md)
+配置上游后，请从客户端访问真实业务路径，确认代理转发正常。[双机切换演练与启停](components/nginx-keepalived/安装说明.md#验收与维护)
 
 </details>
 
 <details>
 <summary><strong>Nacos</strong>　单机内置 Derby 或三机共享 MySQL</summary>
 
-使用专用普通账号。脚本优先读取每台机器的 `JAVA_HOME`，未设置时从该账号的 `PATH` 查找 Java。远端账号需在非交互式 SSH 会话中找到 Java。
+使用专用普通账号。首次部署前，服务和控制台端口只允许本机及集群节点访问。脚本先检查 `JAVA_HOME`，未设置时从 `PATH` 查找 Java。
 
 ```bash
 sha256sum -c nacos-3.3.1-opskit2-offline.zip.sha256 &&
 unzip nacos-3.3.1-opskit2-offline.zip &&
-cd nacos &&
-./setup.sh
+cd nacos
 ```
 
-选择 `1` 进行单机试用，选择 `2` 部署三机集群。首次启动前隔离服务和控制台端口。管理员验证成功后，及时转存并轮换部署机 `initial-password` 中的密码。
+- **单机**直接运行 `./setup.sh`，选 `1` 使用内置 Derby。运行 `./verify.sh` 检查本机服务、控制台和管理接口鉴权。
+- **三机**先用解压出的 `mysql-schema.sql` [初始化 MySQL 空库](components/nacos/安装说明.md#三机的额外准备)，再运行 `./setup.sh` 选 `2`，本机 IP 填在首位。脚本在分发前逐台检查 Java。部署后，确认三个成员均为 `UP`，并在各节点运行 `./verify.sh`。
 
-[Nacos 安装说明 →](components/nacos/安装说明.md) · [依赖核验 →](components/nacos/reports/README.md)
+管理员登录验证成功后，将部署机 `initial-password` 中的密码转存到受控密码库，及时轮换并删除临时明文。[账号与启停说明](components/nacos/安装说明.md#验收与启停)
 
 </details>
 
-> [!TIP]
-> Nginx 和 Nacos 控制台默认都使用 `8080`。同机运行时，请在安装过程中调整其中一个端口。
-
 ## 集群准备
 
-各节点使用相同的绝对安装路径。自动分发前，在远端准备好可写的父目录，保留最后一级安装目录供脚本创建。
+自动分发时，各节点使用相同的绝对路径。核对 SSH 主机指纹，在远端只准备可写的父目录。例如安装到 `/opt/opskit/nacos`，远端只需准备 `/opt/opskit`，由脚本创建 `nacos`。
 
-| 场景 | 部署前确认 |
+| 场景 | 运行 `./setup.sh` 前的准备 |
 | :--- | :--- |
-| **Redis 三机** | 三台机器使用相同系统和架构。准备 SSH、`ssh-copy-id` 和 `scp`，放通实例端口和对应的集群总线端口。 |
-| **网关双机** | 两机位于同一二层网络和 IPv4 子网，预留 VIP 与 VRID，允许两端收发 IP 协议 112。自动分发需现有 root SSH 密钥授权，也可[手动分发](components/nginx-keepalived/安装说明.md#安装)。 |
-| **Nacos 三机** | 准备普通账号 SSH 密钥授权，向全新 MySQL 库导入一次 `mysql-schema.sql`，配置可信 TLS 证书。使用内部 CA 时，各节点还需 `keytool`。 |
-
-网关和 Nacos 复用已核验的 SSH 主机指纹。脚本不会修改系统防火墙或配置开机自启。Nacos 的 MySQL 内部 CA 仅导入实例专用信任库。
+| [Redis 三机](components/redis/安装说明.md#三机快速部署) | 三台使用相同系统和架构。放通实例端口及总线端口（实例端口加 10000）。准备 SSH、`ssh-copy-id` 和 `scp`。自动授权会保留公钥，缺少 `~/.ssh/id_rsa` 时会创建无口令密钥。 |
+| [网关双机](components/nginx-keepalived/安装说明.md#开始前) | 两机位于同一二层网络和 IPv4 子网，预留 VIP 和 VRID，允许两端双向收发 VRRP（IP 协议 112）。自动分发需已有 root SSH 密钥授权，也可[手动分发](components/nginx-keepalived/安装说明.md#安装)。 |
+| [Nacos 三机](components/nacos/安装说明.md#三机的额外准备) | 配置普通账号 SSH 密钥登录，确保非交互式 SSH 能找到 Java。向共享 MySQL 8.x 空库导入一次包内的 `mysql-schema.sql`，配置可信 TLS 证书。使用内部 CA 时各节点还需 `keytool`，证书仅导入实例专用信任库。 |
 
 ## 验收与维护
 
-| 组件 | 如何确认部署成功 |
-| :--- | :--- |
-| **Redis** | 单节点用 `./redis-console` 连接，执行 `PING` 应返回 `PONG`。集群检查 6 个节点及全部 16384 个槽位。 |
-| **Nginx + Keepalived** | 运行 `./verify.sh`。双机自动分发后在部署机运行 `./verify.sh --pair`，确认只有一台持有 VIP，再从客户端验证实际业务路径。 |
-| **Nacos** | 各节点运行 `./verify.sh`。三机部署完成时应确认三个指定成员均为 `UP`。 |
+- **已有实例**请按组件说明启停，避免覆盖解压或重复初始化。防火墙和开机自启由部署方管理。
+- **验收记录**见[离线包测试结果](tests/README.md)、[Nacos 依赖锁](tools/nacos-deps.lock)和[依赖核验范围](components/nacos/reports/README.md)。
+- **修改脚本或制包**请参考[制包与发布指南](tools/README.md)。请勿提交实例配置、密钥、密码或业务数据。
 
-已有实例请按安装说明启停，避免覆盖解压或重新初始化。Redis 日常停机请逐实例执行 `SHUTDOWN SAVE`，原包的 `stop.sh` 会强制结束进程。
+克隆仓库后，在根目录使用 Python 3.11+ 检查下载链接格式、校验文件和 Nacos 报告，无需下载 ZIP。
+
+```bash
+python3 tests/check.py --metadata-only
+```
+
+## 开源许可
+
+OpsKit 自有代码、模板和文档采用 [MIT License](LICENSE)。分发副本或其中的实质性部分时，请保留版权和许可声明。
+
+第三方软件及依赖沿用各自版本的许可。Redis 许可见 [`redis/COPYING`](components/redis/src/COPYING)，网关许可见包内 `nginx-keepalived/licenses/`，Nacos 许可和声明见服务端归档中的 `nacos/LICENSE` 与 `nacos/NOTICE`。
 
 ## 免责声明
 
-OpsKit 旨在帮助大家快速搭建中间件环境，用于开发测试、运维演练和学习交流。离线安装包由 OpsKit 维护者独立制作，部分组件经过重新编译或依赖调整，属于非官方发行包。
+OpsKit 离线包由项目维护者独立制作，部分组件经过重新编译或依赖调整，属于非官方发行包，适合开发测试、运维演练和学习交流。各组件著作权及商标权归相应权利人所有。请支持正版软件，遵守各组件的许可条款。如需商业授权或原厂支持，请通过官方渠道获取。
 
-**请支持正版软件，尊重开源许可。** 各组件的著作权和商标权归相应权利人所有。使用、修改或再分发时，请遵守各组件对应版本的许可条款。如需商业授权或原厂支持，请通过官方渠道获取。
-
-**请在部署前评估风险。** 安装包和脚本按现状提供，不保证适用于所有环境或不存在安全漏洞。用于生产环境前，请先在隔离环境中完成兼容性测试和安全评估，备份数据并验证回滚方案。在适用法律允许的范围内，项目维护者不对使用本项目造成的数据丢失、服务中断等损失承担责任。
-
-许可文件可在 Redis 包的 `redis/COPYING`、网关包的 `nginx-keepalived/licenses/` 以及 Nacos 服务端归档的 `nacos/LICENSE` 和 `nacos/NOTICE` 中查阅。
-
----
-
-**维护者资料**　[制包与发布](tools/README.md) · [验收记录](tests/README.md) · [Nacos 依赖锁](tools/nacos-deps.lock) · [安全核验范围](components/nacos/reports/README.md)
-
-请勿提交部署后生成的配置、密钥或数据。
+安装包和脚本按现状提供，不保证适用于所有环境或不存在安全漏洞。用于生产环境前，请在隔离环境中验证兼容性和安全性，备份数据并演练回滚。在适用法律允许的范围内，项目维护者不对使用本项目造成的数据丢失、服务中断等损失承担责任。
