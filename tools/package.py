@@ -11,8 +11,9 @@ import zipfile
 from pathlib import Path
 
 if __package__:
-    from . import rabbitmq
+    from . import kafka, rabbitmq
 else:
+    import kafka
     import rabbitmq
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +82,8 @@ def package(opts):
     names = ['setup.sh', 'start.sh', 'stop.sh', 'verify.sh']
     if is_nacos:
         names += ['nacos.sh', 'java.sh', 'defaults.properties']
+    elif opts.component == 'kafka':
+        names += ['kafka.sh', 'preflight.sh', 'KafkaProbe.java']
     elif opts.component == 'rabbitmq':
         names += ['rabbitmq.sh', 'probe.escript', 'preflight.sh']
     else:
@@ -91,6 +94,9 @@ def package(opts):
     files['INSTALL.md'] = (component / '安装说明.md').read_bytes()
     if is_nacos:
         nacos(files, opts.cache, component)
+    elif opts.component == 'kafka':
+        files['licenses/OpsKit-MIT.txt'] = (ROOT / 'LICENSE').read_bytes()
+        kafka.add_payload(files, opts.cache, component)
     elif opts.component == 'rabbitmq':
         if not opts.native:
             raise ValueError("Provide --native with both private libcrypto builds")
@@ -101,7 +107,8 @@ def package(opts):
             raise ValueError("Provide --native with aarch64 and x86_64 outputs")
         gateway(files, opts.cache, opts.native)
     files['SHA256SUMS'] = ''.join(f'{sha(files[name])}  {name}\n' for name in sorted(files)).encode()
-    archives = {'nacos': NACOS, 'nginx-keepalived': GATEWAY, 'rabbitmq': rabbitmq.ARCHIVE}
+    archives = {'nacos': NACOS, 'nginx-keepalived': GATEWAY, 'rabbitmq': rabbitmq.ARCHIVE,
+                'kafka': kafka.ARCHIVE}
     dest = (opts.out or component) / archives[opts.component]
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as work:
@@ -113,7 +120,7 @@ def package(opts):
                 runnable = name in {'setup.sh', 'start.sh', 'stop.sh', 'verify.sh', 'health.sh'} or \
                     name.endswith(('/nginx', '/keepalived'))
                 info.external_attr = (stat.S_IFREG | (0o755 if runnable else 0o644)) << 16
-                if not name.endswith(('.tar.gz', '.tar.xz')):
+                if not name.endswith(('.tar.gz', '.tar.xz', '.tgz')):
                     info.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(info, data)
         with zipfile.ZipFile(tmp) as z:
@@ -127,7 +134,7 @@ def package(opts):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('component', choices=['nacos', 'nginx-keepalived', 'rabbitmq'])
+    parser.add_argument('component', choices=['nacos', 'nginx-keepalived', 'rabbitmq', 'kafka'])
     parser.add_argument('cache', type=Path)
     parser.add_argument('--native', type=Path)
     parser.add_argument('--out', type=Path)

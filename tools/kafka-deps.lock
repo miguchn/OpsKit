@@ -1,0 +1,3 @@
+# Maven group, artifact, upstream version, OpsKit version, SHA-256
+at.yawk.lz4 lz4-java 1.11.2 1.11.4 58c8e0b813960d2a248e050c353baea73139b48a2ffc55382d42c69707e17325
+org.xerial.snappy snappy-java 1.1.10.7 1.1.10.13 4294712aff08eabe2c077a89c6c5b61421ab42f8a5ab367b7cc0ef27aa0c84e1

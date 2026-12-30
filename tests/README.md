@@ -1,6 +1,6 @@
 # 离线包验收记录
 
-2026-12-30。网关、Nacos 和 RabbitMQ 的部署入口均从已解压的 ZIP 启动，无需在线安装组件。测试使用一次性 Debian 13 Linux 虚拟机，集群通过独立网络、进程、挂载命名空间和临时 SSH 密钥隔离。网段、数据库、证书与账号均为本次实验创建，未连接生产环境。
+2026-12-30。网关、Nacos、RabbitMQ 和 Kafka 的部署入口均从已解压的 ZIP 启动，无需在线安装组件。测试使用一次性 Debian 13 Linux 虚拟机，集群通过独立网络、进程、挂载命名空间和临时 SSH 密钥隔离。网段、数据库、证书与账号均为本次实验创建，未连接生产环境。
 
 | 交付物 | SHA-256 |
 | --- | --- |
@@ -8,6 +8,40 @@
 | nginx-1.30.9-keepalived-2.4.3-offline.zip | `fc11ac9eaa86c46947541b2bd51b6322690f771b96f21c1071301159238c9b86` |
 | nacos-3.3.1-opskit2-offline.zip | `4d4f05dfef6eb748a75a29b530fd100c5f28e65f01df4c65f3e4f91ab5a7bfa6` |
 | rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip | `1edd580ac4a097420ad20098192182a772c778c3d80aab47eb1907d65addc1e8` |
+| kafka-4.4.0-offline.zip | `c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b` |
+
+## Kafka 4.4.0 KRaft
+
+[验收输出摘录](kafka-20261230.txt) · [隔离测试脚本](kafka-lab.sh) · [构建和签名核验](../components/kafka/reports/README.md) · [安装与维护](../components/kafka/安装说明.md)
+
+在 Debian 13 ARM64（Linux 6.12.122，5 核、7 GiB 内存）运行同一 ZIP。使用独立的网络、进程、主机名、挂载和存储目录，在无上联网桥中以普通账号运行。只有第一台解压 ZIP，远端通过真实 OpenSSH 接收文件，每台的 Java 安装目录均不同。
+
+| 实验环境 | 单机 | 三机 |
+| --- | --- | --- |
+| aarch64，Temurin 21.0.13.1 | 通过 | 通过 |
+| x86_64，Temurin 21.0.13.1，经 Rosetta | 通过 | 通过 |
+| aarch64 两台、x86_64 一台，Temurin 21.0.13.1 | 不适用 | 通过 |
+| aarch64，Temurin JRE 17.0.21.1，隐藏本机 JDK 并确认 PATH 无 javac | 通过 | 通过 |
+
+- 单机以交互方式使用自定义端口 19092、19093，按 PATH 检测 Java。重启时故意传入失效的 JAVA_HOME，仍从之前检测的 Java 路径启动并读回原消息。已检查取消、重复地址、端口相同、修改包内文件、重复安装、PID 指向其他进程、移动目录、目录 ID 被改动和元数据丢失。存储异常时拒绝启动，数据未被重新格式化。
+- 三机先验证第二台 JAVA_HOME 错误后仍检查第三台，再验证第三台 JAVA_HOME 指向的 Java 不存在、余量只有 1250 MiB、分区禁止执行和 Controller 端口冲突。五次均未生成实例或分发目录。恢复后关闭标准输入，在原目录执行一次 `./setup.sh --cluster`，自动完成远端安装、统一集群 ID、独立目录 ID、并行启动及消息验收。三台外部 JVM 路径和存储元数据均经独立检查。
+- 安装验收通过 Kafka Admin API 校验全部 Broker ID、地址、日志目录及 KRaft 投票成员和 Leader。临时主题的三个分区分别由三台担任 Leader，ISR 全为 3/3。分别用 LZ4 和 Snappy，逐分区以 `acks=all` 写入，按分区、偏移和唯一内容读回，按主题 ID 删除。
+- 单独在实验副本中损坏验收程序并更新测试用校验清单，验证首次消息验收失败时正常停机并保留连接文件。恢复原程序和原清单后，按原路径启动并通过消息验收，核对集群 ID 和人工追加的客户端设置未变。
+- 另用上游 CLI 创建独立的持久主题，指定第三台为 Leader。正常停第三台后 Leader 切换，ISR 降为 2，读回第一条消息，再写入第二条并核对顺序。恢复第三台后确认 ISR 回到 3，整组停机冷启动后从第三台读回两条消息，并再次完成全量验收及正常停机。
+- 早期构建的 x86_64 单机首测在只有回环、未配置本机名称的环境中，Log4j 报本机名解析错误，消息和重启测试通过。给测试命名空间补充本机回环记录后重跑通过。部署脚本不改系统 hosts。x86_64 使用真实 Linux x86_64 Java 和 uname 通过 Rosetta 执行，其余工具和内核为 ARM64。未验证原生 x86_64 物理服务器、真实跨机网络、非正常断电和性能容量。
+
+### 复跑 Kafka
+
+只在一次性 Debian 实验机以 root 执行隔离测试。需保留空闲的 UID/GID 45174，提供 `/srv`、`/proc`、网络及挂载命名空间、veth 和 bridge，并安装 Bash、GNU 常用工具、iproute2、util-linux、OpenSSH 客户端和服务端、openssl、unzip、python3 及外部 Java。以实验机上的绝对路径替换示例。默认从系统 PATH 查找 Java，指定 `LAB_JAVA_HOME` 可切换运行时。
+
+```bash
+zip=/share/kafka-4.4.0-offline.zip
+LAB_JAVA_HOME=/opt/java-arm64 bash tests/kafka-lab.sh "$zip" all
+LAB_JAVA_HOME=/opt/java-arm64 LAB_C_JAVA_HOME=/opt/java-x86_64 \
+    LAB_C_UNAME=/opt/x86_64/uname bash tests/kafka-lab.sh "$zip" cluster
+```
+
+可指定 `single` 或 `cluster`，首次验收失败后的恢复测试单独指定 `recovery`。第二条命令用于已有 x86_64 运行支持及对应系统库的 ARM64 实验机，`LAB_C_*` 仅影响第三台。全组使用翻译环境时设置 `LAB_JAVA_HOME` 和 `LAB_UNAME`。
 
 ## RabbitMQ 4.4.2 与 Erlang/OTP 27.3.4.21
 
@@ -64,10 +98,11 @@ bash tests/rabbitmq-lab.sh "$zip" extra
 
 ## 复跑
 
-从仓库根目录运行，使用 Python 3.11+。新克隆仓库可直接执行 `python3 tests/check.py --metadata-only` 核对校验文件、README 直链格式、Nacos 扫描结果和 RabbitMQ 报告中的包摘要。完整检查需要从[首页](../README.md)下载四个已发布 ZIP，分别放到各自的 `components/<组件>/` 校验文件旁边。
+从仓库根目录运行，使用 Python 3.11+。新克隆仓库可直接执行 `python3 tests/check.py --metadata-only` 核对校验文件、README 链接、Nacos 扫描结果、RabbitMQ 和 Kafka 报告中的包摘要。完整检查需要从[首页](../README.md)下载五个已发布 ZIP，分别放到各自的 `components/<组件>/` 校验文件旁边。
 
 ```bash
 python3 tests/check.py
+bash components/kafka/tests/preflight.sh
 bash components/nacos/tests/config.sh
 ```
 

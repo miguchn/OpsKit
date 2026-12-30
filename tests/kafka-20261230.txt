@@ -1,0 +1,242 @@
+Kafka 4.4.0 · 2026-12-30 · 发布包隔离验收输出摘录
+各组从同一份 ZIP 解压。以下保留关键步骤与断言，省略重复的 JVM 和格式化详情。
+
+=== aarch64 · Temurin 21 · 单机和三机 ===
+Linux 6.12.122+deb13-cloud-arm64 aarch64，测试架构 aarch64，ZIP 摘要 c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b
+节点 s · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 取消、重复 IP、端口相同及文件改动均阻止新装
+目标 127.0.0.1 · 目录 /srv/home/kafka · Broker 19092 · Controller 19093
+通过 · 集群 SLycx9qlRnmZot8RVnLFNA · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+部署和消息验收成功 · 127.0.0.1:19092 · 连接配置 output/client.properties
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / SLycx9qlRnmZot8RVnLFNA
+PASS 客户端配置及重复安装保护
+PASS 拒绝停止其他进程，实例路径变更、目录 ID 不符或元数据丢失时拒绝启动且未重新格式化
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / SLycx9qlRnmZot8RVnLFNA
+PASS s 从 offset 0 读回 1 条持久消息
+通过 · 集群 SLycx9qlRnmZot8RVnLFNA · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+PASS 单机普通账号、自定义端口、外部 Java 路径复用、停机重启和消息验收
+节点 a · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 b · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 c · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第二台 JAVA_HOME 无效时仍检查第三台，未生成或分发实例
+PASS 第三台 JAVA_HOME 无效，未生成或分发实例
+PASS 第三台仅余 1250 MiB 或挂载 noexec，分发前阻断安装
+PASS 第三台 Controller 端口被占用时未分发，释放后原目录非交互重试
+目标 192.0.2.11,192.0.2.12,192.0.2.13 · 目录 /srv/home/kafka · Broker 9092 · Controller 9093
+正在分发到 192.0.2.12 ...
+正在分发到 192.0.2.13 ...
+通过 · 集群 4p3LOdONRP6d7uVjHWtrdA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 1
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+部署和消息验收成功 · 192.0.2.11:9092,192.0.2.12:9092,192.0.2.13:9092 · 连接配置 output/client.properties
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / 4p3LOdONRP6d7uVjHWtrdA
+PASS 客户端配置及重复安装保护
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / 4p3LOdONRP6d7uVjHWtrdA
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / 4p3LOdONRP6d7uVjHWtrdA
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS opskit-lab Leader 2 / ISR 1,2
+PASS a 从 offset 0 读回 1 条持久消息
+PASS a 从 offset 0 读回 2 条持久消息
+PASS opskit-lab Leader 2 / ISR 1,2,3
+通过 · 集群 4p3LOdONRP6d7uVjHWtrdA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / 4p3LOdONRP6d7uVjHWtrdA
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / 4p3LOdONRP6d7uVjHWtrdA
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / 4p3LOdONRP6d7uVjHWtrdA
+PASS opskit-lab Leader 2 / ISR 1,2,3
+PASS c 从 offset 0 读回 2 条持久消息
+通过 · 集群 4p3LOdONRP6d7uVjHWtrdA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+PASS 三机 SSH 分发、主副本切换、降级读写、恢复三副本、整组冷启动和停机
+
+=== x86_64 · Temurin 21 · 单机和三机（Rosetta） ===
+Linux 6.12.122+deb13-cloud-arm64 aarch64，测试架构 x86_64，ZIP 摘要 c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b
+节点 s · x86_64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 取消、重复 IP、端口相同及文件改动均阻止新装
+目标 127.0.0.1 · 目录 /srv/home/kafka · Broker 19092 · Controller 19093
+通过 · 集群 NLNudz14SgSAC5Ij9_SZyQ · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+部署和消息验收成功 · 127.0.0.1:19092 · 连接配置 output/client.properties
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / NLNudz14SgSAC5Ij9_SZyQ
+PASS 客户端配置及重复安装保护
+PASS 拒绝停止其他进程，实例路径变更、目录 ID 不符或元数据丢失时拒绝启动且未重新格式化
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / NLNudz14SgSAC5Ij9_SZyQ
+PASS s 从 offset 0 读回 1 条持久消息
+通过 · 集群 NLNudz14SgSAC5Ij9_SZyQ · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+PASS 单机普通账号、自定义端口、外部 Java 路径复用、停机重启和消息验收
+节点 a · x86_64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 b · x86_64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 c · x86_64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第二台 JAVA_HOME 无效时仍检查第三台，未生成或分发实例
+PASS 第三台 JAVA_HOME 无效，未生成或分发实例
+PASS 第三台仅余 1250 MiB 或挂载 noexec，分发前阻断安装
+PASS 第三台 Controller 端口被占用时未分发，释放后原目录非交互重试
+目标 192.0.2.11,192.0.2.12,192.0.2.13 · 目录 /srv/home/kafka · Broker 9092 · Controller 9093
+正在分发到 192.0.2.12 ...
+正在分发到 192.0.2.13 ...
+通过 · 集群 An7KxAf3Ty6Kpez5Yu3rTw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 1
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+部署和消息验收成功 · 192.0.2.11:9092,192.0.2.12:9092,192.0.2.13:9092 · 连接配置 output/client.properties
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS 客户端配置及重复安装保护
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS opskit-lab Leader 2 / ISR 1,2
+PASS a 从 offset 0 读回 1 条持久消息
+PASS a 从 offset 0 读回 2 条持久消息
+PASS opskit-lab Leader 2 / ISR 1,2,3
+通过 · 集群 An7KxAf3Ty6Kpez5Yu3rTw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / An7KxAf3Ty6Kpez5Yu3rTw
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS c 从 offset 0 读回 2 条持久消息
+通过 · 集群 An7KxAf3Ty6Kpez5Yu3rTw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+PASS 三机 SSH 分发、主副本切换、降级读写、恢复三副本、整组冷启动和停机
+
+=== aarch64 两台和 x86_64 一台 · Temurin 21 · 三机 ===
+Linux 6.12.122+deb13-cloud-arm64 aarch64，测试架构 aarch64，ZIP 摘要 c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b
+节点 s · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 a · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 b · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+节点 c · x86_64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第二台 JAVA_HOME 无效时仍检查第三台，未生成或分发实例
+PASS 第三台 JAVA_HOME 无效，未生成或分发实例
+PASS 第三台仅余 1250 MiB 或挂载 noexec，分发前阻断安装
+PASS 第三台 Controller 端口被占用时未分发，释放后原目录非交互重试
+目标 192.0.2.11,192.0.2.12,192.0.2.13 · 目录 /srv/home/kafka · Broker 9092 · Controller 9093
+正在分发到 192.0.2.12 ...
+正在分发到 192.0.2.13 ...
+通过 · 集群 JSREdHfYSwSkb_Vstf0zaA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+部署和消息验收成功 · 192.0.2.11:9092,192.0.2.12:9092,192.0.2.13:9092 · 连接配置 output/client.properties
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / JSREdHfYSwSkb_Vstf0zaA
+PASS 客户端配置及重复安装保护
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / JSREdHfYSwSkb_Vstf0zaA
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / JSREdHfYSwSkb_Vstf0zaA
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS opskit-lab Leader 2 / ISR 1,2
+PASS a 从 offset 0 读回 1 条持久消息
+PASS a 从 offset 0 读回 2 条持久消息
+PASS opskit-lab Leader 2 / ISR 1,2,3
+通过 · 集群 JSREdHfYSwSkb_Vstf0zaA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 1
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / JSREdHfYSwSkb_Vstf0zaA
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / JSREdHfYSwSkb_Vstf0zaA
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / JSREdHfYSwSkb_Vstf0zaA
+PASS opskit-lab Leader 2 / ISR 1,2,3
+PASS c 从 offset 0 读回 2 条持久消息
+通过 · 集群 JSREdHfYSwSkb_Vstf0zaA · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 1
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+PASS 三机 SSH 分发、主副本切换、降级读写、恢复三副本、整组冷启动和停机
+
+=== aarch64 · 仅 JRE 17 · 单机和三机 ===
+PASS 独立 JRE 17，PATH 无 javac
+Linux 6.12.122+deb13-cloud-arm64 aarch64，测试架构 aarch64，ZIP 摘要 c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b
+节点 s · aarch64
+openjdk version "17.0.21.1" 2026-11-17
+PASS 取消、重复 IP、端口相同及文件改动均阻止新装
+目标 127.0.0.1 · 目录 /srv/home/kafka · Broker 19092 · Controller 19093
+通过 · 集群 MbHq_C7vRPOh0fT6MXQlhA · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+部署和消息验收成功 · 127.0.0.1:19092 · 连接配置 output/client.properties
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / MbHq_C7vRPOh0fT6MXQlhA
+PASS 客户端配置及重复安装保护
+PASS 拒绝停止其他进程，实例路径变更、目录 ID 不符或元数据丢失时拒绝启动且未重新格式化
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / MbHq_C7vRPOh0fT6MXQlhA
+PASS s 从 offset 0 读回 1 条持久消息
+通过 · 集群 MbHq_C7vRPOh0fT6MXQlhA · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+PASS 单机普通账号、自定义端口、外部 Java 路径复用、停机重启和消息验收
+节点 a · aarch64
+openjdk version "17.0.21.1" 2026-11-17
+节点 b · aarch64
+openjdk version "17.0.21.1" 2026-11-17
+节点 c · aarch64
+openjdk version "17.0.21.1" 2026-11-17
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第二台 JAVA_HOME 无效时仍检查第三台，未生成或分发实例
+PASS 第三台 JAVA_HOME 无效，未生成或分发实例
+PASS 第三台仅余 1250 MiB 或挂载 noexec，分发前阻断安装
+PASS 第三台 Controller 端口被占用时未分发，释放后原目录非交互重试
+目标 192.0.2.11,192.0.2.12,192.0.2.13 · 目录 /srv/home/kafka · Broker 9092 · Controller 9093
+正在分发到 192.0.2.12 ...
+正在分发到 192.0.2.13 ...
+通过 · 集群 u4a_9UspTeOpZrU4UoX0pw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 2
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+部署和消息验收成功 · 192.0.2.11:9092,192.0.2.12:9092,192.0.2.13:9092 · 连接配置 output/client.properties
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / u4a_9UspTeOpZrU4UoX0pw
+PASS 客户端配置及重复安装保护
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / u4a_9UspTeOpZrU4UoX0pw
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / u4a_9UspTeOpZrU4UoX0pw
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS opskit-lab Leader 2 / ISR 1,2
+PASS a 从 offset 0 读回 1 条持久消息
+PASS a 从 offset 0 读回 2 条持久消息
+PASS opskit-lab Leader 2 / ISR 1,2,3
+通过 · 集群 u4a_9UspTeOpZrU4UoX0pw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 3
+PASS a · 192.0.2.11 · 进程使用 /srv/java-a · KRaft ID 1 / u4a_9UspTeOpZrU4UoX0pw
+PASS b · 192.0.2.12 · 进程使用 /srv/java-b · KRaft ID 2 / u4a_9UspTeOpZrU4UoX0pw
+PASS c · 192.0.2.13 · 进程使用 /srv/java-c · KRaft ID 3 / u4a_9UspTeOpZrU4UoX0pw
+PASS opskit-lab Leader 3 / ISR 1,2,3
+PASS c 从 offset 0 读回 2 条持久消息
+通过 · 集群 u4a_9UspTeOpZrU4UoX0pw · Broker {1=192.0.2.11:9092, 2=192.0.2.12:9092, 3=192.0.2.13:9092} · KRaft 投票节点 [1, 2, 3] · Leader 3
+通过 · lz4 · 3 个分区逐条写入和读回
+通过 · snappy · 3 个分区逐条写入和读回
+通过 · 3 个分区，逐节点担任 Leader · 每分区 ISR 3/3 · acks=all 写入、读回及清理
+PASS 三机 SSH 分发、主副本切换、降级读写、恢复三副本、整组冷启动和停机
+
+=== aarch64 · Temurin 21 · 单机首次验收失败后的恢复 ===
+Linux 6.12.122+deb13-cloud-arm64 aarch64，测试架构 aarch64，ZIP 摘要 c56e0a89cb35c3b7a7b2d0a8bb30912f83aa6d7a85efb4c4a3d2fbe5f005ee9b
+节点 s · aarch64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+PASS 首次消息验收失败后已停机并保留连接文件和 KRaft 集群 brmNLvVFRQCBZghj0swKOw
+通过 · 集群 brmNLvVFRQCBZghj0swKOw · Broker {1=127.0.0.1:19092} · KRaft 投票节点 [1] · Leader 1
+通过 · lz4 · 1 个分区逐条写入和读回
+通过 · snappy · 1 个分区逐条写入和读回
+通过 · 1 个分区，逐节点担任 Leader · 每分区 ISR 1/1 · acks=all 写入、读回及清理
+PASS s · 127.0.0.1 · 进程使用 /srv/java-s · KRaft ID 1 / brmNLvVFRQCBZghj0swKOw
+PASS 还原验收程序后启动和消息收发成功，原集群 ID 及连接文件不变

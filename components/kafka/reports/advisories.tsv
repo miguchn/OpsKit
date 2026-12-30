@@ -1,0 +1,8 @@
+osv_id	alias	severity	maven	affected_version	fixed_version	opskit_version	url
+GHSA-343h-94h5-c4wr	CVE-2026-106449	LOW	at.yawk.lz4:lz4-java	1.11.2	1.11.4	1.11.4	https://osv.dev/vulnerability/GHSA-343h-94h5-c4wr
+GHSA-gm45-99xc-r7wv	CVE-2026-106450	MODERATE	at.yawk.lz4:lz4-java	1.11.2	1.11.4	1.11.4	https://osv.dev/vulnerability/GHSA-gm45-99xc-r7wv
+GHSA-mcr4-qmvw-px4g	CVE-2026-106451	HIGH	at.yawk.lz4:lz4-java	1.11.2	1.11.4	1.11.4	https://osv.dev/vulnerability/GHSA-mcr4-qmvw-px4g
+GHSA-gwq9-9ffj-mvrv	CVE-2026-93451	HIGH	org.xerial.snappy:snappy-java	1.1.10.7	1.1.10.9	1.1.10.13	https://osv.dev/vulnerability/GHSA-gwq9-9ffj-mvrv
+GHSA-pm27-vjq7-f5fv	CVE-2026-93452	HIGH	org.xerial.snappy:snappy-java	1.1.10.7	1.1.10.9	1.1.10.13	https://osv.dev/vulnerability/GHSA-pm27-vjq7-f5fv
+GHSA-q233-g92q-qxp6	CVE-2026-108106	HIGH	org.xerial.snappy:snappy-java	1.1.10.7	1.1.10.9	1.1.10.13	https://osv.dev/vulnerability/GHSA-q233-g92q-qxp6
+GHSA-xqrx-qh46-34m7	CVE-2026-116590	MODERATE	org.xerial.snappy:snappy-java	1.1.10.7	1.1.10.9	1.1.10.13	https://osv.dev/vulnerability/GHSA-xqrx-qh46-34m7

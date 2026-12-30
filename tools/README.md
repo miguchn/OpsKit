@@ -62,11 +62,25 @@ python3 tools/package.py rabbitmq "$CACHE" --native "$NATIVE" --out "$OUT"
 - 实测前应核对目标系统动态库。两套运行时需要 glibc 2.34、GLIBCXX_3.4.29、libtinfo.so.6、libz.so.1 和 libgcc_s.so.1。OTP 的 crypto.so 引用了 OPENSSL_3.4.0，因此在实例内附带私有 libcrypto.so.3，服务、预检和验收进程独立设置动态库搜索目录。启动前实际调用 Erlang crypto 并核对进程映射。系统无需升级 OpenSSL。
 - [构建脚本](build-rabbitmq-crypto.sh) 使用 [native.sha256](native.sha256) 中的 OpenSSL 3.5.10 及上文列出的五个补丁，在内核版本解析相关的两个文件禁用内联，保持 glibc 符号要求不超过 2.34。库的版本字符串仍显示 3.5.10。源码与补丁锁、转换脚本及构建脚本随 ZIP 提供。
 
+## Kafka KRaft
+
+制包机使用 Python 3.11+、curl 和 JDK 21（`javac` 加入 `PATH`）。在仓库根目录使用以下命令。下载脚本获取 [Apache Kafka 4.4.0 通用发行包](https://downloads.apache.org/kafka/4.4.0/)和两份 Maven Central 依赖，分别核对 [SHA-512](kafka.sha512) 与[依赖锁](kafka-deps.lock)中的 SHA-256。若官方镜像轮换，可将 Apache 历史归档站的同名原件放入缓存，仍需通过相同校验。
+
+```bash
+CACHE=/absolute/path/to/cache
+OUT=/absolute/path/to/output
+python3 tools/kafka.py "$CACHE"
+python3 tools/kafka.py "$CACHE" --inventory | diff - components/kafka/reports/inventory.tsv
+python3 tools/package.py kafka "$CACHE" --out "$OUT"
+```
+
+制包阶段可离线执行。脚本替换 LZ4、Snappy 两份 JAR，保留其余上游文件，新增 `OPSKIT-CHANGES.txt`。按修订后的 JAR 清单逐个核对摘要，仅用其中的 `kafka-clients` 编译 [KafkaProbe.java](../components/kafka/src/KafkaProbe.java)，指定 `--release 17` 并关闭注解处理。ZIP 中保留源码、验收程序、依赖清单和许可，不带 JVM、编译器或构建机的 Java 路径。使用不同工具链时请复核产物差异。[构建记录](../components/kafka/reports/README.md) · [Linux 隔离验收](../tests/README.md)
+
 ## 更新和发布
 
 Redis 6.2.21 保留原始 ZIP，仓库中的 [Redis 脚本和模板](../components/redis/src/) 从该 ZIP 提取。其余组件使用上面的制包流程。每个组件目录保留当前版本的一个 `*-offline.zip.sha256`，完整 ZIP 只在本地和 GitHub Releases 保存。版本标签使用文件名去掉 `-offline.zip` 的部分。已有版本不覆盖，内容变更使用新的版本或修订号。
 
-1. 使用当前数据库复扫最终依赖，核对许可证和需分发的源码。可复核的输入、匹配项与范围见 [Nacos 扫描记录](../components/nacos/reports/README.md)和 [RabbitMQ 核验记录](../components/rabbitmq/reports/README.md)。新依赖、加载器、JRE 和目标系统变更后均须重新验证。
+1. 使用当前数据库复扫最终依赖，核对许可证和需分发的源码。可复核的输入、匹配项与范围见 [Nacos 扫描记录](../components/nacos/reports/README.md)、[RabbitMQ 核验记录](../components/rabbitmq/reports/README.md)和 [Kafka 扫描记录](../components/kafka/reports/README.md)。新依赖、加载器、JRE 和目标系统变更后均须重新验证。
 2. 在全新目录解压并执行[部署测试](../tests/README.md)。把各成品和对应校验文件放入各自的 `components/<组件>/`，同步更新首页版本、ZIP 与校验文件的 Release 直链和[发布标题](publish.py)。运行 `python3 tools/publish.py` 进行本地检查，确认标签与附件清单后提交。该命令不会联网或发布。
 3. 使用有写权限的 GitHub CLI 账号。仅推送本次更新的轻量标签，确保它指向本地提交。发布命令创建对应 Release，上传 ZIP 和校验文件，匿名下载并逐一比对 SHA-256。已存在的 Release 只校验，不替换附件。网络中断后先核实有无残留草稿和缺失附件。
 4. 直链校验通过后推送主分支。以下示例只更新 Redis，同时发布多个组件时推送对应标签并逐个指定 `--component`。省略该选项会检查并尝试发布全部组件。

@@ -1,5 +1,6 @@
 """Read-only checks of GitHub Release links, checksums and offline archives."""
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -13,6 +14,77 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOWNLOAD = 'https://github.com/miguchn/OpsKit/releases/download'
 ENTRYPOINTS = {'setup.sh', 'start.sh', 'stop.sh', 'verify.sh', 'health.sh', 'redis-console'}
+
+
+def check_kafka(z, prefix, files):
+    lock = (ROOT / 'tools/kafka.sha512').read_bytes()
+    deps = (ROOT / 'tools/kafka-deps.lock').read_bytes()
+    _, name = lock.decode().split()
+    payload = name.removesuffix('.tgz') + '-opskit.tgz'
+    assert z.read(prefix + 'build/kafka.sha512') == lock
+    assert z.read(prefix + 'build/kafka-deps.lock') == deps
+    assert z.read(prefix + 'licenses/OpsKit-MIT.txt') == (ROOT / 'LICENSE').read_bytes()
+    assert files == {'INSTALL.md', 'SHA256SUMS', 'common.sh', 'setup.sh', 'start.sh', 'stop.sh',
+                     'verify.sh', 'kafka.sh', 'preflight.sh', 'KafkaProbe.java', 'probe/KafkaProbe.class',
+                     'build/kafka.sha512', 'build/kafka-deps.lock', 'build/inventory.tsv',
+                     'licenses/OpsKit-MIT.txt', 'payload/' + payload}
+    probe = z.read(prefix + 'probe/KafkaProbe.class')
+    assert probe[:4] == bytes.fromhex('cafebabe') and int.from_bytes(probe[6:8], 'big') == 61
+    data = z.read(prefix + 'payload/' + payload)
+    assert hashlib.sha256(data).hexdigest() in (ROOT / 'components/kafka/reports/README.md').read_text()
+    inventory = z.read(prefix + 'build/inventory.tsv')
+    assert inventory == (ROOT / 'components/kafka/reports/inventory.tsv').read_bytes()
+    jars = {}
+    root = name.removesuffix('.tgz') + '/'
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
+        assert len(tar.getnames()) == len(set(tar.getnames()))
+        for entry in tar:
+            assert entry.isdir() or entry.isfile()
+            assert '..' not in entry.name.split('/') and not entry.name.startswith('/')
+            if entry.isdir():
+                continue
+            assert entry.name.startswith(root)
+            path = entry.name.removeprefix(root)
+            assert path.split('/')[0] not in {'jdk', 'jre'} and not path.endswith(('/java', '/javac', '/libjvm.so'))
+            if path.startswith('libs/') and path.endswith('.jar'):
+                jars[path] = hashlib.file_digest(tar.extractfile(entry), 'sha256').hexdigest()
+        for script in ['kafka-storage', 'kafka-server-start', 'kafka-run-class']:
+            assert tar.getmember(root + 'bin/' + script + '.sh').mode & 0o111
+        for filename in ['LICENSE', 'NOTICE', 'config/tools-log4j2.yaml']:
+            assert tar.getmember(root + filename).size
+        assert tar.extractfile(root + 'OPSKIT-CHANGES.txt').read().endswith(deps)
+        for line in deps.decode().splitlines():
+            if not line or line.startswith('#'):
+                continue
+            _, artifact, old, new, digest = line.split()
+            assert f'libs/{artifact}-{old}.jar' not in jars
+            path = f'libs/{artifact}-{new}.jar'
+            assert jars[path] == digest
+            with zipfile.ZipFile(io.BytesIO(tar.extractfile(root + path).read())) as jar:
+                assert jar.testzip() is None
+                machines = set()
+                for native in jar.namelist():
+                    if '/linux/' in native.lower() and native.endswith('.so'):
+                        header = jar.read(native)[:20]
+                        if header[:6] == b'\x7fELF\x02\x01':
+                            machines.add(int.from_bytes(header[18:20], 'little'))
+                assert {62, 183} <= machines
+    assert len(jars) == 110 and jars == dict(line.split() for line in inventory.decode().splitlines()[1:])
+
+
+def check_kafka_reports(reports):
+    files = dict(line.split() for line in (reports / 'inventory.tsv').read_text().splitlines()[1:])
+    with (reports / 'opskit-maven-inventory.tsv').open() as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    assert len(files) == 110 and {r['path'] for r in rows} == files.keys()
+    assert all(files[r['path']] == r['sha256'] for r in rows)
+    coords = {(r['groupId'] + ':' + r['artifactId'], r['version']) for r in rows}
+    assert len(coords) == 110
+    for name in ['opskit-osv-scanner.json', 'opskit-result.json']:
+        data = json.loads((reports / name).read_text())
+        packages = [p for source in data['results'] for p in source['packages']]
+        assert {(p['package']['name'], p['package']['version']) for p in packages} == coords
+        assert not any(p.get('vulnerabilities') for p in packages)
 
 
 def check_rabbitmq(z, prefix, files, hashes):
@@ -83,6 +155,8 @@ def check_archive(component, path, digest):
             assert 'java.sh' in files and not (z.getinfo(prefix + 'java.sh').external_attr >> 16) & 0o111
         if component.name == 'rabbitmq':
             check_rabbitmq(z, prefix, files, hashes)
+        if component.name == 'kafka':
+            check_kafka(z, prefix, files)
         for name in sorted(files):
             assert '..' not in name and not name.startswith('/'), name
             info = z.getinfo(prefix + name)
@@ -110,7 +184,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--metadata-only', action='store_true', help='check Git files without downloading the ZIPs')
 args = parser.parse_args()
 readme = (ROOT / 'README.md').read_text()
-for folder in ('redis', 'nginx-keepalived', 'nacos', 'rabbitmq'):
+for folder in ('redis', 'nginx-keepalived', 'nacos', 'rabbitmq', 'kafka'):
     component = ROOT / 'components' / folder
     checksum, = component.glob('*.zip.sha256')
     digest, filename = checksum.read_text().split()
@@ -120,7 +194,9 @@ for folder in ('redis', 'nginx-keepalived', 'nacos', 'rabbitmq'):
     for asset in (filename, checksum.name):
         url = f'{DOWNLOAD}/{tag}/{asset}'
         assert f']({url})' in readme, url
-    if folder == 'rabbitmq':
+    if folder == 'kafka':
+        check_kafka_reports(component / 'reports')
+    if folder in {'rabbitmq', 'kafka'}:
         assert digest in (component / 'reports/README.md').read_text()
         assert digest in (ROOT / 'tests/README.md').read_text()
         assert (component / 'reports/inventory.tsv').is_file()
