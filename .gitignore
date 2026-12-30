@@ -1,0 +1,7 @@
+# Original internal deployment archive: never publish before review
+/components/redis/redis-toolv6.2.21.zip
+/components/redis/redis/
+
+.DS_Store
+
+!/components/redis/redis-6.2.21-offline.zip
