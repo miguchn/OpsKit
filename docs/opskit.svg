@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 216" width="1024" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">OpsKit · Linux 中间件离线部署</title>
+  <desc id="desc">一个离线安装包通过内网分发到三台服务器。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#091528"/>
+      <stop offset="1" stop-color="#103249"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".9" y2=".65">
+      <stop stop-color="#b7fff2"/>
+      <stop offset="1" stop-color="#4fdecf"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".62" stop-color="white"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0 64 32M0 32 64 0" stroke="#83d4e3" stroke-opacity=".11" fill="none"/>
+    </pattern>
+    <mask id="right"><rect width="1024" height="216" fill="url(#fade)"/></mask>
+    <clipPath id="frame"><rect width="1024" height="216" rx="16"/></clipPath>
+    <g id="node" stroke-linejoin="round">
+      <path d="M-58 5 20 28 58 8 58-11-20-32-58-13Z" fill="#081c33" stroke="#71b5ca" stroke-width="1.5"/>
+      <path d="M-58-13 20 9 58-11-20-32Z" fill="#24506a" stroke="#88c9da" stroke-width="1.5"/>
+      <path d="M20 9V28M-58-13V5L20 28" fill="none" stroke="#71b5ca" stroke-width="1.5"/>
+      <path d="m-44-8 48 14" stroke="#081c33" stroke-width="2"/>
+      <path d="m-44 .5 23 6.5" stroke="#63f8d4" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="7" cy="15" r="2.5" fill="#67f8da"/>
+      <path d="m30 11 18-9m-18 14 18-9" stroke="#4989a0" stroke-width="2"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1024" height="216" fill="url(#bg)"/>
+    <rect width="1024" height="216" fill="url(#grid)" mask="url(#right)"/>
+    <g font-family="Arial, Helvetica, sans-serif" fill="#f3f8ff">
+      <text x="52" y="101" font-size="77" font-weight="bold" letter-spacing="-3">Ops<tspan fill="#5cf0d2">Kit</tspan></text>
+      <text x="56" y="148" font-size="25" font-weight="500" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" letter-spacing="1">Linux 中间件离线部署</text>
+      <text x="57" y="181" font-family="monospace" font-size="15" letter-spacing="1.6" fill="#9dbdd6">x86_64  ·  aarch64</text>
+    </g>
+    <g fill="none" stroke="#59e4ce" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M668 108H836M736 108 788 38H836M736 108 788 178H836"/>
+      <circle cx="736" cy="108" r="5" fill="#123449"/>
+      <path d="m825 32 9 6-9 6m0 58 9 6-9 6m0 58 9 6-9 6"/>
+    </g>
+    <g transform="translate(610 102)" stroke-linejoin="round">
+      <path d="M-91 43 0 89 91 43 0-3Z" fill="#092637" stroke="#39748b" stroke-width="1.5"/>
+      <path d="M-76-35 0 3 76-35V38L0 76-76 38Z" fill="#147278" stroke="#62e9d1" stroke-width="2"/>
+      <path d="M-76-35 0 3V76L-76 38Z" fill="#0d4058" stroke="#62e9d1" stroke-width="2"/>
+      <path d="M-76-35 0-73 76-35 0 3Z" fill="url(#top)" stroke="#a8fff0" stroke-width="2"/>
+      <path d="M-48-49-27-60 49-22V6L28 17V-11Z" fill="#1da794"/>
+      <path d="m-56-2 13 17-13 5m19 10 16 8" stroke="#adfff2" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="m47 36 16-8m-16 14 16-8" stroke="#7af7dc" stroke-width="2.5"/>
+    </g>
+    <use xlink:href="#node" x="903" y="38"/>
+    <use xlink:href="#node" x="903" y="108"/>
+    <use xlink:href="#node" x="903" y="178"/>
+  </g>
+</svg>
