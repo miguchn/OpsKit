@@ -37,6 +37,13 @@ def check_archive(component, path, digest):
             assert len(lines) == len(hashes) and set(hashes) == files - {'SHA256SUMS'}
             assert z.read(prefix + 'common.sh') == (ROOT / 'tools/common.sh').read_bytes()
             assert z.read(prefix + 'INSTALL.md') == (component / '安装说明.md').read_bytes()
+        if component.name == 'nacos':
+            # Revision 2 reuses the entire revision 1 server payload and its dependency lock.
+            server = 'payload/nacos-server-3.3.1.tar.gz'
+            assert {name for name in files if name.startswith('payload/')} == {server}
+            assert hashes[server] == '7359d17b85238f31e955a4829095d54fcebb64f5e3d618496e728abe014aa867'
+            assert z.read(prefix + 'nacos-deps.lock') == (ROOT / 'tools/nacos-deps.lock').read_bytes()
+            assert 'java.sh' in files and not (z.getinfo(prefix + 'java.sh').external_attr >> 16) & 0o111
         for name in sorted(files):
             assert '..' not in name and not name.startswith('/'), name
             info = z.getinfo(prefix + name)

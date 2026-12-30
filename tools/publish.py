@@ -11,7 +11,7 @@ REPO = 'miguchn/OpsKit'
 TITLES = {
     'redis': 'Redis 6.2.21',
     'nginx-keepalived': 'Nginx 1.30.9 + Keepalived 2.4.3',
-    'nacos': 'Nacos 3.3.1 · OpsKit 修订版 1（含 Temurin 21）',
+    'nacos': 'Nacos 3.3.1 · OpsKit 修订版 2（需系统 Java 21+）',
 }
 
 
@@ -61,7 +61,8 @@ def main():
             raise SystemExit(f'远端轻量标签 {tag} 未指向本地 HEAD，停止发布。')
         if tag not in existing:
             digest = checksum.read_text().split()[0]
-            notes = (f'Linux x86_64 / aarch64 离线部署。下载 `{archive.name}` 和同名校验文件，'
+            requirement = '每台服务器需预装 64 位 Java 21 或更高版本，建议 Java 21 LTS。部署脚本会逐台检查。' if component == 'nacos' else ''
+            notes = (f'Linux x86_64 / aarch64 离线部署。{requirement}下载 `{archive.name}` 和同名校验文件，'
                      f'校验通过后解压并运行 `./setup.sh`。\n\n'
                      f'[安装说明](https://github.com/{REPO}/blob/{tag}/components/{component}/安装说明.md)'
                      f'\n\nSHA-256 `{digest}`')

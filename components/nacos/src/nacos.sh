@@ -3,7 +3,6 @@ umask 077
 export LC_ALL=C
 unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS
 NACOS_DIR="$PWD/service"
-JAVA_DIR="$PWD/jre"
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 (( EUID != 0 )) || fail "请使用专用普通账号运行 Nacos，禁止以 root 运行。"

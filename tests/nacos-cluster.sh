@@ -7,10 +7,10 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root
 unset SSH_AUTH_SOCK SSH_AGENT_PID MYSQL_PWD
 fail() { echo "cluster-test: $*" >&2; exit 1; }
 [[ $(uname -s) == Linux && $EUID == 0 && -d /srv ]] || fail "需要一次性 Linux VM、/srv 和 root"
-zip=${1:-/share/nacos-3.3.1-opskit1-offline.zip}
+zip=${1:-/share/nacos-3.3.1-opskit2-offline.zip}
 mysql=/opt/ops-test/db/usr
 [[ $zip == /* && -f $zip && -x $mysql/sbin/mysqld ]] || fail "检查 ZIP 及 MySQL 路径"
-for cmd in unshare nsenter mount ip ss ssh sshd ssh-keygen openssl unzip python3 curl timeout setpriv mariadb; do
+for cmd in unshare nsenter mount ip ss ssh sshd ssh-keygen openssl unzip python3 curl timeout setpriv mariadb java; do
     command -v "$cmd" >/dev/null || fail "缺少 $cmd"
 done
 uid=45172
@@ -173,6 +173,8 @@ DisableForwarding yes
 PermitUserRC no
 AuthorizedKeysFile /srv/home/.ssh/authorized_keys
 CFG
+    # 仅在第三台 SSH 测试会话指定一个尚未就绪的 Java 目录。
+    if [[ $r == c ]]; then echo 'SetEnv JAVA_HOME=/srv/java-target' >> "$work/$r/sshd_config"; fi
     inside "$r" /usr/sbin/sshd -D -e -f /srv/sshd_config > "$work/$r-sshd.log" 2>&1 &
 done
 # Private CA stays outside all service home directories; only its public cert is distributed.
@@ -195,6 +197,18 @@ for r in b c; do
     as_user a ssh -T -o BatchMode=yes -o ConnectTimeout=4 "$user@${addr[$r]}" "test ! -e '$base'"
 done
 echo "SSH 两台主机指纹及普通账号授权通过"
+if printf '2\n8848\n8080\ny\n%s,%s,%s\n%s\n' "${addr[a]}" "${addr[b]}" "${addr[c]}" "$user" |
+        as_user a timeout 60 "$base/setup.sh" > "$work/preflight.log" 2>&1; then
+    fail "未拦截缺少 Java 的第三台"
+fi
+grep -Fq "${addr[c]} 预检失败" "$work/preflight.log" &&
+    grep -Fq '找不到可执行的 Java' "$work/preflight.log" || fail "预检失败原因与预期不符"
+for dir in "$work/a/home/nacos/"{service,input,nodes} "$work/"{b,c}"/home/nacos"; do
+    [[ ! -e $dir ]] || fail "Java 预检失败后不应生成或分发实例文件"
+done
+java_bin=$(readlink -f "$(command -v java)")
+ln -s "${java_bin%/bin/java}" "$work/c/java-target"
+echo "第三台 Java 不可用时已拦截分发。已修复测试目录，开始复测"
 mysql=/srv/usr
 opts=(--no-defaults "--basedir=$mysql" --datadir=/srv/home/data --tmpdir=/srv/tmp
       "--plugin-dir=$mysql/lib/mysql/plugin" "--lc-messages-dir=$mysql/share/mysql-8.4"
@@ -229,6 +243,8 @@ printf '2\n8848\n8080\ny\n%s,%s,%s\n%s\ndb.test\n3306\nnacos\nnc\n%s\ny\n' \
 unset pw
 for r in a b c; do
     [[ $(stat -c %a "$work/$r/home/nacos/service/conf/application.properties") == 600 ]] || fail "配置权限异常"
+    [[ -s $work/$r/home/nacos/service/java.home && ! -e $work/$r/home/nacos/jre ]] || fail "节点未使用外部 Java"
+    [[ $(stat -c %a "$work/$r/home/nacos/service/conf/mysql-ca.jks") == 600 ]] || fail "实例信任库缺失或权限异常"
     if [[ $r != a ]]; then [[ ! -e $work/$r/home/nacos/initial-password ]] || fail "远端不应有初始密码"; fi
 done
 [[ $(stat -c %a "$work/a/home/nacos/initial-password") == 600 ]] || fail "管理员凭据权限异常"

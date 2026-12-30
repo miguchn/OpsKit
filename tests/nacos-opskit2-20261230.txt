@@ -1,0 +1,79 @@
+== Debian 13 ARM64 · 外部 Java 单机及 MySQL 三节点 ==
+Linux 6.12.122+deb13-arm64 aarch64
+4d4f05dfef6eb748a75a29b530fd100c5f28e65f01df4c65f3e4f91ab5a7bfa6  /share/nacos-3.3.1-opskit2-offline.zip
+检查本机 Java 环境...
+Java 21.0.13.1，aarch64，/opt/java21
+aarch64 运行环境和配置已就绪。
+Java 21.0.13.1，aarch64，/opt/java21
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+service 已存在，拒绝重复部署。请检查现有目录或使用 ./start.sh。
+PASS publish auth, configuration, register, discover, deregister
+本实例已停止。
+Java 21.0.13.1，aarch64，/opt/java21
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+waiting for auth cache
+PASS restart auth, configuration, register, discover, deregister
+本实例已停止。
+PASS aarch64
+single-rc=0
+四个独立命名空间已准备
+SSH 两台主机指纹及普通账号授权通过
+第三台 Java 不可用时已拦截分发。已修复测试目录，开始复测
+8.4.13-0ubuntu0.26.04.1	1
+MySQL 新库、TLS 和仅限三台来源的读写账号通过
+检查本机 Java 环境...
+Java 21.0.13.1，aarch64，/opt/java21
+检查 192.0.2.12 的 Java 环境...
+Java 21.0.13.1，aarch64，/opt/java21
+检查 192.0.2.13 的 Java 环境...
+Java 21.0.13.1，aarch64，/opt/java21
+将向各节点的 Nacos 实例专用信任库导入 mysql-ca.pem，请核对其 SHA-256。
+Certificate was added to keystore
+aarch64 运行环境和配置已就绪。
+正在分发到 192.0.2.12 ...
+Java 21.0.13.1，aarch64，/opt/java21
+Certificate was added to keystore
+aarch64 运行环境和配置已就绪。
+正在分发到 192.0.2.13 ...
+Java 21.0.13.1，aarch64，/opt/java21
+Certificate was added to keystore
+aarch64 运行环境和配置已就绪。
+Java 21.0.13.1，aarch64，/opt/java21
+Java 21.0.13.1，aarch64，/opt/java21
+Java 21.0.13.1，aarch64，/opt/java21
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+管理接口确认三台指定成员均为 UP。
+MySQL 已确认三个不同 IP 的业务账号 TLS 会话
+192.0.2.11 确认三成员 UP、共享令牌及配置跨节点可读
+192.0.2.12 确认三成员 UP、共享令牌及配置跨节点可读
+192.0.2.13 确认三成员 UP、共享令牌及配置跨节点可读
+本实例已停止。
+本实例已停止。
+本实例已停止。
+PASS Nacos 三节点分发、MySQL TLS、鉴权、成员状态、配置读写及停机
+cluster-rc=0
+java21/lib/security/cacerts: OK
+
+== Debian 13 ARM64 上的 Rosetta · x86_64 外部 Java 单机 ==
+x86_64
+检查本机 Java 环境...
+Java 21.0.13.1，x86_64，/opt/x86java
+x86_64 运行环境和配置已就绪。
+Java 21.0.13.1，x86_64，/opt/x86java
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+Rosetta executable link /opt/rosetta/rosetta
+PASS /proc/PID/cmdline contains /opt/x86java/bin/java
+service 已存在，拒绝重复部署。请检查现有目录或使用 ./start.sh。
+PASS publish auth, configuration, register, discover, deregister
+本实例已停止。
+Java 21.0.13.1，x86_64，/opt/x86java
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+PASS restart auth, configuration, register, discover, deregister
+本实例已停止。
+PASS x86_64
+x86-rc=0

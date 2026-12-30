@@ -10,6 +10,11 @@ if [[ -e service/opskit.pid ]]; then
     [[ $pid =~ ^[1-9][0-9]*$ ]] || fail "PID 文件异常。"
     [[ ! -e /proc/$pid ]] || fail "PID $pid 仍存在，拒绝重复启动。"
 fi
+source ./java.sh
+[[ -f service/java.home && ! -L service/java.home && -O service/java.home ]] &&
+    IFS= read -r JAVA_HOME <service/java.home && [[ $JAVA_HOME == /* ]] ||
+    fail "请检查本实例 service/java.home 中的 Java 安装目录。"
+check_java no
 read_ports service/conf/application.properties
 check_available
 if [[ -s service/conf/cluster.conf ]]; then

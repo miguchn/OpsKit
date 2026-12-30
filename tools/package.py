@@ -12,13 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-NACOS = "nacos-3.3.1-opskit1-offline.zip"
+NACOS = "nacos-3.3.1-opskit2-offline.zip"
 GATEWAY = "nginx-1.30.9-keepalived-2.4.3-offline.zip"
 MACHINES = {"x86_64": 62, "aarch64": 183}
-JRE = {
-    "aarch64": ("aarch64", "52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72"),
-    "x86_64": ("x64", "18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0"),
-}
 REVISION = "7359d17b85238f31e955a4829095d54fcebb64f5e3d618496e728abe014aa867"
 
 
@@ -42,9 +38,6 @@ def nacos(files, cache, component):
     archive = cache / 'nacos-server-3.3.1-opskit.tar.gz'
     files['payload/nacos-server-3.3.1.tar.gz'] = verified(archive, REVISION)
     files['mysql-schema.sql'] = member(archive, 'nacos/conf/mysql-schema.sql')
-    for arch, (vendor, digest) in JRE.items():
-        jre = cache / f'OpenJDK21U-jre_{vendor}_linux_hotspot_21.0.13.1_2.tar.gz'
-        files[f'payload/jre-{arch}.tar.gz'] = verified(jre, digest)
     files['nacos-deps.lock'] = (TOOLS / 'nacos-deps.lock').read_bytes()
     if not member(archive, 'nacos/OPSKIT-CHANGES.txt').endswith(files['nacos-deps.lock']):
         raise ValueError('Nacos dependency manifest mismatch')
@@ -82,7 +75,7 @@ def package(opts):
     component = ROOT / 'components' / opts.component
     names = ['setup.sh', 'start.sh', 'stop.sh', 'verify.sh']
     if is_nacos:
-        names += ['nacos.sh', 'defaults.properties']
+        names += ['nacos.sh', 'java.sh', 'defaults.properties']
     else:
         names += ['gateway.sh', 'health.sh', 'templates/keepalived.conf',
                   'templates/nginx.conf', 'templates/proxy.conf']

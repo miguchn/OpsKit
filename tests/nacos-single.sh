@@ -8,10 +8,20 @@ trap 'if [[ -f $work/nacos/service/opskit.pid ]]; then "$work/nacos/stop.sh" || 
 unzip -q "$1" -d "$work"
 cd "$work/nacos"
 printf '1\n\n\ny\n' | ./setup.sh
+[[ -s service/java.home && ! -e jre && ! -e service/conf/mysql-ca.jks ]]
+[[ $(stat -c %a service/java.home) == 600 ]]
+pid=$(cat service/opskit.pid)
+java_bin=$(cat service/java.home)/bin/java
+if [[ $(readlink "/proc/$pid/exe") == */rosetta ]]; then
+    # 翻译运行时 exe 指向 Rosetta，另核对传入的 Java 可执行文件路径。
+    grep -Fzxq -- "$java_bin" "/proc/$pid/cmdline"
+else
+    [[ /proc/$pid/exe -ef $java_bin ]]
+fi
 if ./setup.sh </dev/null; then echo '重复安装未拦截' >&2; exit 1; fi
 [[ $(stat -c %a initial-password) == 600 && $(stat -c %a service/conf/application.properties) == 600 ]]
 for phase in publish restart; do
-    if [[ $phase == restart ]]; then ./stop.sh; ./start.sh; ./verify.sh; fi
+    if [[ $phase == restart ]]; then ./stop.sh; JAVA_HOME=/nonexistent ./start.sh; ./verify.sh; fi
     python3 - "$phase" <<'PY'
 from pathlib import Path
 import json,sys,time,urllib.request as req,urllib.parse as parse,urllib.error

@@ -3,9 +3,12 @@ set +x
 set -euo pipefail
 umask 077
 cd -P -- "$(dirname "$0")"
+# common.sh 将运维命令限制在系统路径，Java 可来自部署账号原有的 PATH。
+java_search_path=$PATH
 source ./common.sh
 ops_verify
 source ./nacos.sh
+source ./java.sh
 
 for tool in ss curl flock tar gzip od base64 tr head nohup env awk grep df; do
     command -v "$tool" >/dev/null || fail "缺少 $tool。"
@@ -15,11 +18,33 @@ for item in service jre data nodes initial-password; do
 done
 free_kib=$(df -Pk . | awk 'END {print $4}')
 [[ $free_kib =~ ^[0-9]+$ ]] && (( free_kib >= 2097152 )) ||
-    fail "解压后至少还需 2 GiB 可用空间来初始化运行时和 Raft 数据，请检查安装分区。"
+    fail "解压后至少还需 2 GiB 可用空间来初始化服务和 Raft 数据，请检查安装分区。"
 chmod 700 .
 
 random_hex() {
     head -c "$1" /dev/urandom | od -An -v -tx1 | tr -d '[:space:]'
+}
+
+preflight_java() {
+    local need_keytool=no host failed=0
+    if [[ $mode == 2 && ( -e mysql-ca.pem || -L mysql-ca.pem ) ]]; then
+        [[ -f mysql-ca.pem && ! -L mysql-ca.pem ]] || fail "请提供普通 CA 证书文件。"
+        need_keytool=yes
+    fi
+    echo "检查本机 Java 环境..."
+    check_java "$need_keytool" "$java_search_path" || failed=1
+    if [[ $mode == 2 ]]; then
+        # 不向远端传递本机路径、数据库凭据或安装包。每台机器独立解析 Java。
+        for host in "${remotes[@]}"; do
+            echo "检查 $host 的 Java 环境..."
+            if ! { cat java.sh; printf '\ncheck_java %s\n' "$need_keytool"; } |
+                    _ops_ssh "$ssh_user" "$host" 'bash -s'; then
+                echo "$host 预检失败，请核对 SSH 和该账号的非交互式 Java 环境。" >&2
+                failed=1
+            fi
+        done
+    fi
+    (( failed == 0 )) || fail "Java 环境检查未通过，尚未初始化或分发。"
 }
 
 read_mysql() {
@@ -40,7 +65,7 @@ read_mysql() {
     db_pass=${db_pass//\\/\\\\}
     if [[ -e mysql-ca.pem || -L mysql-ca.pem ]]; then
         [[ -f mysql-ca.pem && ! -L mysql-ca.pem ]] || fail "请提供普通 CA 证书文件。"
-        echo "将向包内专用 JRE 导入 mysql-ca.pem，请核对其 SHA-256。"
+        echo "将向各节点的 Nacos 实例专用信任库导入 mysql-ca.pem，请核对其 SHA-256。"
         sha256sum mysql-ca.pem
         read -rp "信任以上 CA 证书 [y/N]？" consent
         [[ $consent == [Yy] ]] || fail "已取消。"
@@ -79,22 +104,30 @@ prepare() {
     fi
     read_ports input/instance.properties
     check_available
-    mkdir jre service
-    tar -xzf "payload/jre-$OPS_ARCH.tar.gz" -C jre --strip-components=1
-    java_version=$(jre/bin/java -version 2>&1) || fail "专用 JRE 无法运行，请检查 CPU、glibc 及文件系统执行权限。"
-    [[ $java_version == *'version "21.0.13.1"'* ]] || fail "JRE 版本不符。"
-    if [[ -f input/mysql-ca.pem ]]; then
-        jre/bin/keytool -importcert -noprompt -cacerts -alias opskit-mysql -storepass changeit -file input/mysql-ca.pem
-    fi
+    mkdir service
     tar -xzf payload/nacos-server-3.3.1.tar.gz -C service --strip-components=1
     [[ -s service/target/nacos-server.jar && -s $conf/nacos-logback.xml ]] || fail "Nacos 服务文件不完整。"
-    chmod 700 service jre "$conf"
+    chmod 700 service "$conf"
+    printf '%s\n' "$JAVA_DIR" > service/java.home
+    # 专用信任库仅用于此实例的 MySQL JDBC 连接，不写系统 cacerts。
+    local trust= store_pw
+    if [[ -f input/mysql-ca.pem ]]; then
+        store_pw=$(random_hex 24)
+        [[ ${#store_pw} == 48 ]] || fail "无法生成信任库密码。"
+        OPSKIT_STORE_PASS="$store_pw" "$JAVA_DIR/bin/keytool" -importcert -noprompt \
+            -keystore "$conf/mysql-ca.jks" -storetype JKS -alias opskit-mysql \
+            -storepass:env OPSKIT_STORE_PASS -file input/mysql-ca.pem
+        chmod 600 "$conf/mysql-ca.jks"
+        trust="&trustCertificateKeyStoreUrl=file:$NACOS_DIR/conf/mysql-ca.jks&trustCertificateKeyStoreType=JKS"
+        trust+="&trustCertificateKeyStorePassword=$store_pw&fallbackToSystemTrustStore=false"
+    fi
     # 保留上游发行版其余配置，仅替换下面两份配置声明的键。
     mv "$conf/application.properties" "$conf/application.properties.dist"
     awk -F= 'FILENAME!=ARGV[3] {key[$1]=1;next} !($1 in key)' \
         defaults.properties input/instance.properties "$conf/application.properties.dist" > "$conf/application.properties"
     printf '\n' >> "$conf/application.properties"
-    cat defaults.properties input/instance.properties >> "$conf/application.properties"
+    OPSKIT_MYSQL_TRUST="$trust" awk '/^nacos\.plugin\.datasource\.db\.url\.0=/ { $0=$0 ENVIRON["OPSKIT_MYSQL_TRUST"] } { print }' \
+        defaults.properties input/instance.properties >> "$conf/application.properties"
     chmod 600 "$conf/application.properties"
     if [[ -f input/cluster.conf ]]; then cp input/cluster.conf "$conf/"; fi
     rm -- input/instance.properties
@@ -142,6 +175,9 @@ check_cluster() {
 
 if [[ ${1:-} == --prepare && $# == 1 ]]; then
     [[ -s input/cluster.conf ]] || fail "远端缺少集群清单。"
+    need_keytool=no
+    if [[ -f input/mysql-ca.pem ]]; then need_keytool=yes; fi
+    check_java "$need_keytool" "$java_search_path"
     prepare
     exit 0
 fi
@@ -171,8 +207,9 @@ if [[ $mode == 2 ]]; then
     remotes=("${hosts[1]}" "${hosts[2]}")
     read -rp "SSH 普通账号：" ssh_user
     [[ $ssh_user =~ ^[A-Za-z_][A-Za-z0-9_-]*$ && $ssh_user != root ]] || fail "SSH 账号不合法。"
-    read_mysql
 fi
+preflight_java
+if [[ $mode == 2 ]]; then read_mysql; fi
 secret=$(head -c 48 /dev/urandom | base64)
 id_key="ops-$(random_hex 12)"
 id_value=$(random_hex 32)

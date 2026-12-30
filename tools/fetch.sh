@@ -32,12 +32,3 @@ while read -r sha name; do
 done < native.sha256
 fetch e6fb1012f4ccc5822837fbdf3b9ccf295b9a947f092744b8f45158cb40c7762b nacos-server-3.3.1.tar.gz \
     https://github.com/alibaba/nacos/releases/download/3.3.1/nacos-server-3.3.1.tar.gz
-origin=https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2
-for arch in x64 aarch64; do
-    case $arch in
-        x64) sha=18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0 ;;
-        aarch64) sha=52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72 ;;
-    esac
-    name=OpenJDK21U-jre_${arch}_linux_hotspot_21.0.13.1_2.tar.gz
-    fetch "$sha" "$name" "$origin/$name"
-done
