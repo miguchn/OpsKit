@@ -1,0 +1,196 @@
+RabbitMQ 4.4.2 + Erlang/OTP 27.3.4.21 · 2026-12-30 离线 ZIP 验收摘录
+以下为隔离 Linux 上的实测输出。保留架构、成品摘要、成员及消息验证和退出结果。
+
+── ARM64 · Apple Virtualization · all ──
+Linux 6.12.122+deb13-cloud-arm64 aarch64，离线 ZIP 摘要 f3d189701091489fa851e56ddb0f7337ff5e447130b48255b2de2208b19be911
+通过 127.0.0.1 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+127.0.0.1 · aarch64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+启动 rabbit@ops1 (127.0.0.1)
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+部署和消息验收成功 · 127.0.0.1:5672
+PASS s 凭据、Cookie、管理绑定及重复安装保护
+PASS 初始用户仅含两个专用账号，Spring Boot 参数匹配
+PASS single-init RabbitMQ 4.4.2 Erlang 27.3.4.21 管理接口就绪，已发布持久化消息
+rabbit@ops1 已停止
+启动 rabbit@ops1 (127.0.0.1)
+PASS single-restart 停机前持久化消息可消费
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+rabbit@ops1 已停止
+PASS 单机普通账号安装、重启、消息验收及停机
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第三台端口冲突时分发前已拦截，原目录重试
+通过 192.0.2.11 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+通过 192.0.2.12 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+通过 192.0.2.13 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.11 · aarch64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+正在分发到 192.0.2.12 ...
+通过 192.0.2.12 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.12 · aarch64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+正在分发到 192.0.2.13 ...
+通过 192.0.2.13 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.13 · aarch64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+启动 rabbit@ops1 (192.0.2.11)
+启动 rabbit@ops2 (192.0.2.12)
+启动 rabbit@ops3 (192.0.2.13)
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+部署和消息验收成功 · 192.0.2.11:5672,192.0.2.12:5672,192.0.2.13:5672
+PASS a 凭据、Cookie、管理绑定及重复安装保护
+PASS 初始用户仅含两个专用账号，Spring Boot 参数匹配
+PASS cluster-init 仲裁队列在线副本 3 / 3
+PASS cluster-init RabbitMQ 4.4.2 Erlang 27.3.4.21 管理接口就绪，已发布持久化消息
+rabbit@ops3 已停止
+PASS cluster-down 仲裁队列在线副本 2 / 3
+PASS cluster-down 停机前持久化消息可消费
+启动 rabbit@ops3 (192.0.2.13)
+PASS cluster-restart 仲裁队列在线副本 3 / 3
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+rabbit@ops3 已停止
+rabbit@ops2 已停止
+rabbit@ops1 已停止
+启动 rabbit@ops1 (192.0.2.11)
+启动 rabbit@ops2 (192.0.2.12)
+启动 rabbit@ops3 (192.0.2.13)
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+PASS 从原部署机执行整组停机、冷启动和三副本消息验证
+rabbit@ops3 已停止
+rabbit@ops2 已停止
+rabbit@ops1 已停止
+PASS 三机 SSH 分发、三副本、停一机后消费验证、重新入群及正常停机
+
+── ARM64 · 补充场景 · extra ──
+Linux 6.12.122+deb13-cloud-arm64 aarch64，离线 ZIP 摘要 f3d189701091489fa851e56ddb0f7337ff5e447130b48255b2de2208b19be911
+PASS 载荷校验、重复 IP、重复端口和取消安装均未生成实例
+通过 127.0.0.1 · aarch64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+127.0.0.1 · aarch64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+启动 rabbit@ops1 (127.0.0.1)
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+部署和消息验收成功 · 127.0.0.1:5673
+PASS 自定义端口及服务进程加载内置运行时和专用 libcrypto
+启动 rabbit@ops1 (127.0.0.1)
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+rabbit@ops1 已停止
+PASS Broker 单独退出后检查失败，原目录自动回收本实例 EPMD 并重启、验收和停机
+
+── x86_64 · QEMU TCG · all ──
+Linux x86lab 6.12.122+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+Linux 6.12.122+deb13-amd64 x86_64，离线 ZIP 摘要 f3d189701091489fa851e56ddb0f7337ff5e447130b48255b2de2208b19be911
+通过 127.0.0.1 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+127.0.0.1 · x86_64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+启动 rabbit@ops1 (127.0.0.1)
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+部署和消息验收成功 · 127.0.0.1:5672
+PASS s 凭据、Cookie、管理绑定及重复安装保护
+PASS 初始用户仅含两个专用账号，Spring Boot 参数匹配
+PASS single-init RabbitMQ 4.4.2 Erlang 27.3.4.21 管理接口就绪，已发布持久化消息
+rabbit@ops1 已停止
+启动 rabbit@ops1 (127.0.0.1)
+PASS single-restart 停机前持久化消息可消费
+管理端鉴权成功，指定节点 1/1 在线。
+仲裁队列在线副本 1/1。
+127.0.0.1 -> 127.0.0.1  发布确认、消息比对、消费 ACK 通过。
+rabbit@ops1 已停止
+PASS 单机普通账号安装、重启、消息验收及停机
+PASS 普通账号 SSH 主机指纹和密钥认证，两台远端均未预装
+PASS 第三台端口冲突时分发前已拦截，原目录重试
+通过 192.0.2.11 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+通过 192.0.2.12 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+通过 192.0.2.13 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.11 · x86_64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+正在分发到 192.0.2.12 ...
+通过 192.0.2.12 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.12 · x86_64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+正在分发到 192.0.2.13 ...
+通过 192.0.2.13 · x86_64 · glibc 2.41 · 本机地址、目录、磁盘和端口
+192.0.2.13 · x86_64 · 内置 Erlang/OTP 27.3.4.21 与实例专用 libcrypto 加载通过
+启动 rabbit@ops1 (192.0.2.11)
+启动 rabbit@ops2 (192.0.2.12)
+启动 rabbit@ops3 (192.0.2.13)
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+部署和消息验收成功 · 192.0.2.11:5672,192.0.2.12:5672,192.0.2.13:5672
+PASS a 凭据、Cookie、管理绑定及重复安装保护
+PASS 初始用户仅含两个专用账号，Spring Boot 参数匹配
+PASS cluster-init 仲裁队列在线副本 3 / 3
+PASS cluster-init RabbitMQ 4.4.2 Erlang 27.3.4.21 管理接口就绪，已发布持久化消息
+rabbit@ops3 已停止
+PASS cluster-down 仲裁队列在线副本 2 / 3
+PASS cluster-down 停机前持久化消息可消费
+启动 rabbit@ops3 (192.0.2.13)
+PASS cluster-restart 仲裁队列在线副本 3 / 3
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+rabbit@ops3 已停止
+rabbit@ops2 已停止
+rabbit@ops1 已停止
+启动 rabbit@ops1 (192.0.2.11)
+启动 rabbit@ops3 (192.0.2.13)
+启动 rabbit@ops2 (192.0.2.12)
+管理端鉴权成功，指定节点 3/3 在线。
+仲裁队列在线副本 3/3。
+192.0.2.11 -> 192.0.2.12  发布确认、消息比对、消费 ACK 通过。
+192.0.2.12 -> 192.0.2.13  发布确认、消息比对、消费 ACK 通过。
+192.0.2.13 -> 192.0.2.11  发布确认、消息比对、消费 ACK 通过。
+PASS 从原部署机执行整组停机、冷启动和三副本消息验证
+rabbit@ops3 已停止
+rabbit@ops2 已停止
+rabbit@ops1 已停止
+PASS 三机 SSH 分发、三副本、停一机后消费验证、重新入群及正常停机
+X86-LAB-EXIT 0
+
+── 私有库单独构建 · ARM64 原生虚拟机及 x86_64 Rosetta 加载验证 ──
+openssl-3.5.10.tar.gz: OK
+1de0360563458bbcef1f0411bef00824f04601e1.patch: OK
+9174ab1d126ac2b10b38c9ca825fa7330f4250f1.patch: OK
+26ab2fde0146d0322f46081d9473ea4a83b5bf51.patch: OK
+f89bf3e87a0927178b054f1de40df9b84c83b2f2.patch: OK
+03ac1828829ae7f5cc5a382cf91856ec474dd3b0.patch: OK
+aarch64
+libcrypto.so.3: OK
+libcrypto.so.3: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=6c0340096f6b3c89149969dcd40855971f77020d, stripped
+GLIBC_2.34
+OpenSSL 3.5.10 1 Dec 2026
+RAND_bytes PASS
+"aarch64-redhat-linux-gnu" [{<<"OpenSSL">>,810549392,
+                             <<"OpenSSL 3.5.10 1 Dec 2026">>}]
+PASS instance libcrypto mapping and Erlang crypto
+x86_64
+libcrypto.so.3: OK
+libcrypto.so.3: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=280d016bbda78710b5d53ab973a0e449b2e9b25d, stripped
+GLIBC_2.34
+OpenSSL 3.5.10 1 Dec 2026
+RAND_bytes PASS
+"x86_64-redhat-linux-gnu" [{<<"OpenSSL">>,810549392,
+                            <<"OpenSSL 3.5.10 1 Dec 2026">>}]
+PASS instance libcrypto mapping and Erlang crypto
+aarch64 two clean builds PASS
+d595a1416af6cc2047bc919f28d3649b1ac29066d3e2d28a8fd783b457694bf3  libcrypto.so.3
+x86_64 two clean builds PASS
+1f95030493c1d1590ca3d384d9a7f628ea78d18ec55e20e6c4b6ee780cd2521a  libcrypto.so.3

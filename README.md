@@ -21,6 +21,7 @@
 | [**Redis**](components/redis/安装说明.md)<br>6.2.21 | 单机 · 单节点或六节点集群<br>三机 · 六节点集群 | [ZIP · 5.36 MiB](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip.sha256) |
 | [**Nginx + Keepalived**](components/nginx-keepalived/安装说明.md)<br>1.30.9 + 2.4.3 | 单机 · HTTP 反向代理<br>双机 · VIP 高可用 | [ZIP · 8.40 MiB](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip.sha256) |
 | [**Nacos**](components/nacos/安装说明.md)<br>3.3.1 · OpsKit 修订版 2 | 单机 · 内置 Derby<br>三机 · 共享 MySQL | [ZIP · 225.65 MiB](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit2/nacos-3.3.1-opskit2-offline.zip.sha256) |
+| [**RabbitMQ**](components/rabbitmq/安装说明.md)<br>4.4.2 · 内置 Erlang/OTP 27.3.4.21 | 单机 · 独立实例<br>三机 · 仲裁队列 | [ZIP · 72.48 MiB](https://github.com/miguchn/OpsKit/releases/download/rabbitmq-4.4.2-erlang-27.3.4.21/rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip)<br>[SHA&#8209;256](https://github.com/miguchn/OpsKit/releases/download/rabbitmq-4.4.2-erlang-27.3.4.21/rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip.sha256) |
 
 [查看全部版本 ↗](https://github.com/miguchn/OpsKit/releases) · [下载前请阅读免责声明](#免责声明)
 
@@ -90,6 +91,25 @@ cd nacos
 
 </details>
 
+<details>
+<summary><strong>RabbitMQ</strong>　内置双架构 Erlang，单机或三机集群</summary>
+
+使用专用普通账号。每台需要 glibc 2.34 或更新版本及[相应的系统库和工具](components/rabbitmq/安装说明.md#准备)，无需预装 Erlang。只在第一台解压并执行一次以下命令。
+
+```bash
+sha256sum -c rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip.sha256 &&
+unzip rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip &&
+cd rabbitmq &&
+./setup.sh
+```
+
+- **单机**选 `1`，默认仅本机可连接。需要远程访问时填写本机受控内网 IPv4。
+- **三机**选 `2`，填写三个内网 IPv4 和 SSH 账号，本机排第一。脚本逐台预检、分发、组建集群，并跨节点验证 AMQP 消息收发。
+
+看到“部署和消息验收成功”后，从部署机的 `output/` 获取初始凭据和应用配置。控制台仅监听本机。运行 `./verify.sh --messages` 可复查仲裁队列副本、发布确认与消费 ACK。[账号与集群启停](components/rabbitmq/安装说明.md#连接与管理)
+
+</details>
+
 ## 集群准备
 
 自动分发时，各节点使用相同的绝对路径。核对 SSH 主机指纹，在远端只准备可写的父目录。例如安装到 `/opt/opskit/nacos`，远端只需准备 `/opt/opskit`，由脚本创建 `nacos`。
@@ -99,14 +119,15 @@ cd nacos
 | [Redis 三机](components/redis/安装说明.md#三机快速部署) | 三台使用相同系统和架构。放通实例端口及总线端口（实例端口加 10000）。准备 SSH、`ssh-copy-id` 和 `scp`。自动授权会保留公钥，缺少 `~/.ssh/id_rsa` 时会创建无口令密钥。 |
 | [网关双机](components/nginx-keepalived/安装说明.md#开始前) | 两机位于同一二层网络和 IPv4 子网，预留 VIP 和 VRID，允许两端双向收发 VRRP（IP 协议 112）。自动分发需已有 root SSH 密钥授权，也可[手动分发](components/nginx-keepalived/安装说明.md#安装)。 |
 | [Nacos 三机](components/nacos/安装说明.md#三机的额外准备) | 配置普通账号 SSH 密钥登录，确保非交互式 SSH 能找到 Java。向共享 MySQL 8.x 空库导入一次包内的 `mysql-schema.sql`，配置可信 TLS 证书。使用内部 CA 时各节点还需 `keytool`，证书仅导入实例专用信任库。 |
+| [RabbitMQ 三机](components/rabbitmq/安装说明.md#准备) | 配置普通账号 SSH 密钥登录，节点间双向放行 TCP 4369 和 25672。部署机需能访问各节点的 AMQP 端口，默认 5672。AMQP 与节点通信使用明文，请限制访问来源。 |
 
 ## 验收与维护
 
 - **已有实例**请按组件说明启停，避免覆盖解压或重复初始化。防火墙和开机自启由部署方管理。
-- **验收记录**见[离线包测试结果](tests/README.md)、[Nacos 依赖锁](tools/nacos-deps.lock)和[依赖核验范围](components/nacos/reports/README.md)。
+- **验收记录**见[离线包测试结果](tests/README.md)、[Nacos 依赖锁](tools/nacos-deps.lock)、[Nacos 依赖核验](components/nacos/reports/README.md)和 [RabbitMQ 依赖核验](components/rabbitmq/reports/README.md)。
 - **修改脚本或制包**请参考[制包与发布指南](tools/README.md)。请勿提交实例配置、密钥、密码或业务数据。
 
-克隆仓库后，在根目录使用 Python 3.11+ 检查下载链接格式、校验文件和 Nacos 报告，无需下载 ZIP。
+克隆仓库后，在根目录使用 Python 3.11+ 检查下载链接格式、校验文件和 Nacos、RabbitMQ 的报告信息，无需下载 ZIP。
 
 ```bash
 python3 tests/check.py --metadata-only
@@ -117,6 +138,8 @@ python3 tests/check.py --metadata-only
 OpsKit 自有代码、模板和文档采用 [MIT License](LICENSE)。分发副本或其中的实质性部分时，请保留版权和许可声明。
 
 第三方软件及依赖沿用各自版本的许可。Redis 许可见 [`redis/COPYING`](components/redis/src/COPYING)，网关许可见包内 `nginx-keepalived/licenses/`，Nacos 许可和声明见服务端归档中的 `nacos/LICENSE` 与 `nacos/NOTICE`。
+
+RabbitMQ 的许可在服务端归档顶层，Erlang、OpenSSL 和 OpsKit 的许可见包内 `rabbitmq/licenses/`。
 
 ## 免责声明
 

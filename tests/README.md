@@ -1,12 +1,47 @@
 # 离线包验收记录
 
-2026-12-30。网关和 Nacos 两套部署入口均从已解压的 ZIP 启动，无需在线安装组件。测试使用一次性 Debian 13 Linux 虚拟机，集群通过独立网络、进程、挂载命名空间和临时 SSH 密钥隔离。网段、数据库、证书与账号均为本次实验创建，未连接生产环境。
+2026-12-30。网关、Nacos 和 RabbitMQ 的部署入口均从已解压的 ZIP 启动，无需在线安装组件。测试使用一次性 Debian 13 Linux 虚拟机，集群通过独立网络、进程、挂载命名空间和临时 SSH 密钥隔离。网段、数据库、证书与账号均为本次实验创建，未连接生产环境。
 
 | 交付物 | SHA-256 |
 | --- | --- |
 | redis-6.2.21-offline.zip | `fd7237a29de6a2c3ac24c37093769da22712f091df7eabc534513e83e94c7295` |
 | nginx-1.30.9-keepalived-2.4.3-offline.zip | `fc11ac9eaa86c46947541b2bd51b6322690f771b96f21c1071301159238c9b86` |
 | nacos-3.3.1-opskit2-offline.zip | `4d4f05dfef6eb748a75a29b530fd100c5f28e65f01df4c65f3e4f91ab5a7bfa6` |
+| rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip | `1edd580ac4a097420ad20098192182a772c778c3d80aab47eb1907d65addc1e8` |
+
+## RabbitMQ 4.4.2 与 Erlang/OTP 27.3.4.21
+
+[双架构初验](rabbitmq-20261230.txt) · [发布包复验](rabbitmq-release-20261230.txt) · [隔离测试脚本](rabbitmq-lab.sh) · [安装与维护](../components/rabbitmq/安装说明.md)
+
+发布包为 76,004,213 字节，23 个文件。重新获取 RabbitMQ 和两个 Erlang RPM 并核对上游摘要后，使用相同输入独立制包两次，ZIP 与外部校验文件逐字节一致。与双架构初验包（SHA-256 `f3d189701091489fa851e56ddb0f7337ff5e447130b48255b2de2208b19be911`）相比，仅新增 `licenses/OpsKit-MIT.txt` 并更新 `SHA256SUMS`，其余 21 个文件的内容和权限均未变化。
+
+[两份私有 libcrypto](../tools/rabbitmq-crypto.sha256) 使用 Debian GCC 14.2.0-19 分别干净构建两次，逐字节一致。校验脚本核对服务端原始归档、Erlang 版本、ELF 架构、符号链接、许可证、执行权限、包内清单和仓库脚本。部署时用 `/proc/self/maps` 确认 Erlang 加载实例库。参与测试的账号均未预装 Erlang 和 RabbitMQ。
+
+| 验收场景 | ARM64 Linux 初验与发布包复验 | x86_64 Linux 初验 |
+| --- | --- | --- |
+| 普通用户单机安装、真实 AMQP 收发、停机重启后消费持久消息 | 通过 | 通过 |
+| 第三台端口被占用时阻止分发，释放后从原目录重试 | 通过 | 通过 |
+| 三机 SSH 分发、指定三成员、三副本在线、逐节点发布确认与消费 ACK | 通过 | 通过 |
+| 停第三台后仍能消费持久消息，重启该节点恢复三个在线副本 | 通过 | 通过 |
+| 部署机整组停机、并行冷启动、再次验证消息及全部正常停机 | 通过 | 通过 |
+| 取消、重复 IP、重复端口、包内文件改动、非默认端口、单独退出 Broker 后回收本实例的 EPMD | 通过 | 未单独执行 |
+
+- ARM64 使用 Apple Virtualization 上的 Debian 13，x86_64 使用 QEMU TCG 和 Debian 13 amd64 内核，两者内核版本均为 6.12.122，glibc 2.41。三台成员在每种架构各自的实验机内运行，独立的网络、进程、主机名、挂载和数据目录，通过无上联的网桥连接。只在第一台解压 ZIP，使用真实 OpenSSH 会话分发，远端不预置安装目录。各节点 hosts 仅有本机回环地址。
+- 安装验收使用包内 Erlang AMQP 客户端。独立测试程序用 Python 标准库访问回环管理接口，核对管理和应用账号、控制台绑定、配置权限与连接信息，再创建持久队列并检查停机前后的消息和副本。没有把 HTTP 端口可达当作消息成功。
+- 初版在精简 amd64 环境中对本机 HTTP 执行检查时，OTP 客户端因加载不存在的系统 CA 中断。已明确限制为固定的回环 HTTP 且不跟随重定向，避免隐式读取证书目录。在未补装 CA 的原环境用成品复测通过。
+- 验收覆盖隔离部署与功能，尚未验证物理多机、混合架构集群、目标发行版、网络分区、性能及长期稳定性。glibc 2.34 为依赖符号下限，本次实测为 2.41。
+
+### 复跑 RabbitMQ
+
+仅在可丢弃的 Debian Linux 实验机以 root 运行测试脚本。安装脚本与服务始终使用命名空间内的普通账号。需预留 UID/GID 45173，具备 network、mount、PID、UTS namespace 与 veth、bridge、procfs、sysfs 支持，安装 `iproute2 util-linux openssh-server openssh-client openssl curl python3 unzip xz-utils` 和基础 GNU 工具。使用绝对路径，ZIP 放在实验机上。
+
+```bash
+zip=/share/rabbitmq-4.4.2-erlang-27.3.4.21-offline.zip
+bash tests/rabbitmq-lab.sh "$zip" all
+bash tests/rabbitmq-lab.sh "$zip" extra
+```
+
+`all` 依次运行单机和三机测试，也可单独指定 `single` 或 `cluster`。`extra` 为额外的异常场景及自定义端口测试。
 
 ## Nacos 修订版 2
 
@@ -29,7 +64,7 @@
 
 ## 复跑
 
-从仓库根目录运行，使用 Python 3.11+。新克隆仓库可直接执行 `python3 tests/check.py --metadata-only` 核对校验文件、README 直链格式和 Nacos 报告。完整检查需要先从[首页](../README.md)下载三个 ZIP，分别放到各自的 `components/<组件>/` 校验文件旁边。
+从仓库根目录运行，使用 Python 3.11+。新克隆仓库可直接执行 `python3 tests/check.py --metadata-only` 核对校验文件、README 直链格式、Nacos 扫描结果和 RabbitMQ 报告中的包摘要。完整检查需要从[首页](../README.md)下载四个已发布 ZIP，分别放到各自的 `components/<组件>/` 校验文件旁边。
 
 ```bash
 python3 tests/check.py

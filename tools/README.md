@@ -33,14 +33,43 @@ python3 tools/package.py nginx-keepalived "$CACHE" --native "$NATIVE" --out "$OU
 
 构建检查 ELF 类型、架构和动态加载需求。保留编译器防护和静态 PIE，关闭不需要的 LVS、VRRP 认证扩展、iptables、nftables 和 systemd 集成。模板使用受控网络的单播 VRRP，需在网络侧限制来源。新增组件只打包白名单中的脚本、模板、文档及载荷，不会从运行实例收集配置。
 
+## RabbitMQ 与双架构 Erlang
+
+在联网构建机准备 Python 3.11+、curl 和支持 RPM 解包的 `bsdtar`。下载命令只获取缺少的原始文件，若已有文件与官方摘要不匹配将停止。缓存齐全后可离线完成编译和制包。以下命令均在仓库根目录执行。
+
+```bash
+CACHE=/absolute/path/to/cache
+NATIVE=/absolute/path/to/new-crypto-output
+OUT=/absolute/path/to/output
+python3 tools/rabbitmq.py "$CACHE" --crypto
+```
+
+在独立的 Debian 13 ARM64 构建机上准备 Bash、GNU make、Perl、patch、gcc、binutils、libc6-dev、gcc-x86-64-linux-gnu、libc6-dev-amd64-cross 和 binutils-x86-64-linux-gnu。挂载只读源码及缓存，将库输出到新目录。脚本只从已校验的归档构建两份动态库，不安装到系统。保留两个架构的 `compiler.txt`、`glibc.txt` 以便复核。
+
+```bash
+bash tools/build-rabbitmq-crypto.sh "$CACHE" "$NATIVE"
+```
+
+回到制包机，把上一步的 LICENSE.txt、aarch64/ 和 x86_64/ 放入 `$NATIVE`。检查构建结果是否匹配独立记录的 [库摘要](rabbitmq-crypto.sha256)，如有差异先复核工具链、补丁和构建记录，勿直接替换锁。制包后从 ZIP 开始执行[隔离测试](../tests/README.md)。
+
+```bash
+python3 tools/package.py rabbitmq "$CACHE" --native "$NATIVE" --out "$OUT"
+```
+
+- 原始文件采用 [RabbitMQ 4.4.2 官方通用包](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.2) 和 [RabbitMQ 团队发布的两个 EL9 Erlang/OTP 27.3.4.21 RPM](https://github.com/rabbitmq/erlang-rpm/releases/tag/v27.3.4.21)。[rabbitmq.sha256](rabbitmq.sha256) 记录各附件的 GitHub Release SHA-256。升级前对照 [RabbitMQ 与 OTP 兼容矩阵](https://www.rabbitmq.com/docs/which-erlang) 和对应版本的公告。
+- 通用服务端压缩包按原字节保存，许可证在归档顶层的 `LICENSE*`。对应源码见 [RabbitMQ](https://github.com/rabbitmq/rabbitmq-server/tree/v4.4.2) 与 [Erlang/OTP](https://github.com/erlang/otp/tree/OTP-27.3.4.21)。离线包的 `licenses/Erlang_ASL2_LICENSE.txt` 取自原 RPM，`build/` 中保留输入摘要和转换脚本。
+- [转换脚本](rabbitmq.py) 从 RPM 提取运行目录，核对 OTP 版本、ELF 架构和相对符号链接，保留上游二进制。修改 `erl`、`start`、`start_erl` 的解释器路径，并让前两者使用实例路径或原生动态定位，取消系统 Erlang 目录回退。两个运行目录分别封为 `payload/erlang-{x86_64,aarch64}.tar.gz`，部署时只解压本机架构。全程无需安装 RPM。
+- 实测前应核对目标系统动态库。两套运行时需要 glibc 2.34、GLIBCXX_3.4.29、libtinfo.so.6、libz.so.1 和 libgcc_s.so.1。OTP 的 crypto.so 引用了 OPENSSL_3.4.0，因此在实例内附带私有 libcrypto.so.3，服务、预检和验收进程独立设置动态库搜索目录。启动前实际调用 Erlang crypto 并核对进程映射。系统无需升级 OpenSSL。
+- [构建脚本](build-rabbitmq-crypto.sh) 使用 [native.sha256](native.sha256) 中的 OpenSSL 3.5.10 及上文列出的五个补丁，在内核版本解析相关的两个文件禁用内联，保持 glibc 符号要求不超过 2.34。库的版本字符串仍显示 3.5.10。源码与补丁锁、转换脚本及构建脚本随 ZIP 提供。
+
 ## 更新和发布
 
-Redis 6.2.21 保留原始 ZIP，仓库中的 [Redis 脚本和模板](../components/redis/src/) 从该 ZIP 提取。两个新组件使用上面的制包流程。每个组件目录保留当前版本的一个 `*-offline.zip.sha256`，完整 ZIP 只在本地和 GitHub Releases 保存。版本标签使用文件名去掉 `-offline.zip` 的部分。已有版本不覆盖，内容变更使用新的版本或修订号。
+Redis 6.2.21 保留原始 ZIP，仓库中的 [Redis 脚本和模板](../components/redis/src/) 从该 ZIP 提取。其余组件使用上面的制包流程。每个组件目录保留当前版本的一个 `*-offline.zip.sha256`，完整 ZIP 只在本地和 GitHub Releases 保存。版本标签使用文件名去掉 `-offline.zip` 的部分。已有版本不覆盖，内容变更使用新的版本或修订号。
 
-1. 使用当前数据库复扫最终依赖，核对许可证和需分发的源码。可复核的输入、匹配项与范围见 [Nacos 扫描记录](../components/nacos/reports/README.md)。新依赖、加载器、JRE 和目标系统变更后均须重新验证。
-2. 在全新目录解压并执行[部署测试](../tests/README.md)。把三个成品和对应校验文件放入各自的 `components/<组件>/`，同步更新首页的版本、直链和 [发布标题](publish.py)。运行 `python3 tools/publish.py` 进行本地检查，确认输出的标签与附件清单后提交。该命令不会联网或发布。
+1. 使用当前数据库复扫最终依赖，核对许可证和需分发的源码。可复核的输入、匹配项与范围见 [Nacos 扫描记录](../components/nacos/reports/README.md)和 [RabbitMQ 核验记录](../components/rabbitmq/reports/README.md)。新依赖、加载器、JRE 和目标系统变更后均须重新验证。
+2. 在全新目录解压并执行[部署测试](../tests/README.md)。把各成品和对应校验文件放入各自的 `components/<组件>/`，同步更新首页版本、ZIP 与校验文件的 Release 直链和[发布标题](publish.py)。运行 `python3 tools/publish.py` 进行本地检查，确认标签与附件清单后提交。该命令不会联网或发布。
 3. 使用有写权限的 GitHub CLI 账号。仅推送本次更新的轻量标签，确保它指向本地提交。发布命令创建对应 Release，上传 ZIP 和校验文件，匿名下载并逐一比对 SHA-256。已存在的 Release 只校验，不替换附件。网络中断后先核实有无残留草稿和缺失附件。
-4. 直链校验通过后推送主分支。以下示例只更新 Redis，首次同时发布三个组件时将三个标签一起推送，发布命令省略 `--component redis`。
+4. 直链校验通过后推送主分支。以下示例只更新 Redis，同时发布多个组件时推送对应标签并逐个指定 `--component`。省略该选项会检查并尝试发布全部组件。
 
 ```bash
 git push origin HEAD:refs/tags/redis-6.2.21 &&

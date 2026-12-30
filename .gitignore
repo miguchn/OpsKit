@@ -8,6 +8,11 @@
 /components/redis/redis/
 /components/nacos/nacos/
 /components/nacos/archive/
+/components/rabbitmq/rabbitmq/
+/components/rabbitmq/instance/
+/components/rabbitmq/output/
+/components/rabbitmq/input/
+/components/rabbitmq/nodes/
 /components/nginx-keepalived/nginx-keepalived/
 
 .DS_Store

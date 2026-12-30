@@ -12,6 +12,7 @@ TITLES = {
     'redis': 'Redis 6.2.21',
     'nginx-keepalived': 'Nginx 1.30.9 + Keepalived 2.4.3',
     'nacos': 'Nacos 3.3.1 · OpsKit 修订版 2（需系统 Java 21+）',
+    'rabbitmq': 'RabbitMQ 4.4.2 + Erlang/OTP 27.3.4.21（单机及三机集群）',
 }
 
 
@@ -23,12 +24,38 @@ def verify_download(tag, path):
     url = f'https://github.com/{REPO}/releases/download/{tag}/{path.name}'
     with path.open('rb') as local:
         expected = hashlib.file_digest(local, 'sha256').digest()
-    with subprocess.Popen(['curl', '-fsSL', '--proto', '=https', '--connect-timeout', '20',
+    with subprocess.Popen(['curl', '-q', '-fsSL', '--proto', '=https', '--connect-timeout', '20',
                            '--max-time', '1800', url], stdout=subprocess.PIPE) as curl:
         actual = hashlib.file_digest(curl.stdout, 'sha256').digest()
         if curl.wait() or expected != actual:
             raise SystemExit(f'下载或校验失败，请检查对应 Release 和网络后重试。{url}')
     print('PASS', url, flush=True)
+
+
+def release_notes(component, tag, archive, checksum):
+    digest = checksum.read_text().split()[0]
+    root = f'https://github.com/{REPO}/blob/{tag}'
+    if component == 'rabbitmq':
+        return (
+            '同一份 ZIP 支持 Linux x86_64 和 aarch64，内置 Erlang/OTP。'
+            '各节点需 glibc 2.34 及以上，使用专用普通账号。\n\n'
+            '下载下方 ZIP 和 .sha256 到新目录，只在第一台执行以下命令。\n\n'
+            f'```bash\nsha256sum -c {checksum.name} &&\nunzip {archive.name} &&\n'
+            'cd rabbitmq &&\n./setup.sh\n```\n\n'
+            '- 单机选 `1`，默认仅本机可连接。\n'
+            '- 三机选 `2`，提前配置 SSH 密钥登录并核验主机指纹。'
+            '脚本自动分发、组建集群并验证 AMQP 跨节点收发。\n\n'
+            f'[安装与维护]({root}/components/rabbitmq/安装说明.md) · [验收记录]({root}/tests/README.md)\n\n'
+            f'SHA-256 `{digest}`\n\n'
+            '适用于隔离测试网。控制台仅监听本机，AMQP 和节点通信为明文。'
+            '上游管理命令内嵌的 Elixir 1.18.4 涉及 4 条中危公告，OpsKit 脚本不调用这些管理命令。'
+            f'[依赖核验与使用建议]({root}/components/rabbitmq/reports/README.md)'
+        )
+    requirement = '每台服务器需预装 64 位 Java 21 或更高版本，建议 Java 21 LTS。部署脚本会逐台检查。' if component == 'nacos' else ''
+    return (f'Linux x86_64 / aarch64 离线部署。{requirement}下载 `{archive.name}` 和同名校验文件，'
+            f'校验通过后解压并运行 `./setup.sh`。\n\n'
+            f'[安装说明]({root}/components/{component}/安装说明.md)'
+            f'\n\nSHA-256 `{digest}`')
 
 
 def main():
@@ -60,12 +87,7 @@ def main():
         if ref != commit:
             raise SystemExit(f'远端轻量标签 {tag} 未指向本地 HEAD，停止发布。')
         if tag not in existing:
-            digest = checksum.read_text().split()[0]
-            requirement = '每台服务器需预装 64 位 Java 21 或更高版本，建议 Java 21 LTS。部署脚本会逐台检查。' if component == 'nacos' else ''
-            notes = (f'Linux x86_64 / aarch64 离线部署。{requirement}下载 `{archive.name}` 和同名校验文件，'
-                     f'校验通过后解压并运行 `./setup.sh`。\n\n'
-                     f'[安装说明](https://github.com/{REPO}/blob/{tag}/components/{component}/安装说明.md)'
-                     f'\n\nSHA-256 `{digest}`')
+            notes = release_notes(component, tag, archive, checksum)
             subprocess.run(['gh', 'release', 'create', tag, str(archive), str(checksum),
                             '--repo', REPO, '--verify-tag', '--title', title, '--notes', notes],
                            check=True)
