@@ -1,0 +1,125 @@
+== 网关双机 · ARM64 ==
+本机配置已通过检查，架构 aarch64，监听端口 18080
+正在分发到 192.0.2.12 ...
+本机配置已通过检查，架构 aarch64，监听端口 18080
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+等待 VRRP 选举稳定...
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.11，VIP 192.0.2.20:18080 可用，持有标识=1
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=0
+双机均通过检查，只有一个节点持有 VIP。
+通过：仅 primary 持有 VIP，两端访问 VIP 均返回 primary 上游内容
+通过：仅 backup 持有 VIP，两端访问 VIP 均返回 backup 上游内容
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=1
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+通过：仅 primary 持有 VIP，两端访问 VIP 均返回 primary 上游内容
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.11，VIP 192.0.2.20:18080 可用，持有标识=1
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=0
+双机均通过检查，只有一个节点持有 VIP。
+本机服务已停止。
+本机服务已停止。
+通过：SSH 分发、VIP 首选节点、Nginx 故障切换、恢复抢占及双机停机
+
+== 网关双机 · x86_64 QEMU ==
+x86 lab booted
+Linux (none) 6.12.122+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+nginx-1.30.9-keepalived-2.4.3-offline.zip: OK
+本机配置已通过检查，架构 x86_64，监听端口 18080
+正在分发到 192.0.2.12 ...
+本机配置已通过检查，架构 x86_64，监听端口 18080
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+等待 VRRP 选举稳定...
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.11，VIP 192.0.2.20:18080 可用，持有标识=1
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=0
+双机均通过检查，只有一个节点持有 VIP。
+通过：仅 primary 持有 VIP，两端访问 VIP 均返回 primary 上游内容
+通过：仅 backup 持有 VIP，两端访问 VIP 均返回 backup 上游内容
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=1
+Keepalived 已启动，等待 VIP 选举。
+本机 Nginx 已启动，HTTP 探针正常。
+通过：仅 primary 持有 VIP，两端访问 VIP 均返回 primary 上游内容
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.11，VIP 192.0.2.20:18080 可用，持有标识=1
+Nginx :18080 本机探针返回 HTTP 200 和 ok
+节点 192.0.2.12，VIP 192.0.2.20:18080 可用，持有标识=0
+双机均通过检查，只有一个节点持有 VIP。
+本机服务已停止。
+本机服务已停止。
+通过：SSH 分发、VIP 首选节点、Nginx 故障切换、恢复抢占及双机停机
+LAB_RESULT=0
+
+== Nacos 单机 · ARM64 ==
+首次初始化前，须隔离服务端口 8848 7848 9848 9849 和控制台 8080。
+aarch64 运行环境和配置已就绪。
+Nacos 正在启动，PID 14138。可运行 ./verify.sh 检查。
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+部署完成。请通过受控通道访问控制台，端口 8080。
+service 已存在，拒绝重复部署。请检查现有目录或使用 ./start.sh。
+PASS publish auth, configuration, register, discover, deregister
+本实例已停止。
+Nacos 正在启动，PID 14714。可运行 ./verify.sh 检查。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+waiting for auth cache
+PASS restart auth, configuration, register, discover, deregister
+本实例已停止。
+PASS aarch64
+
+== Nacos 单机 · x86_64 Rosetta ==
+首次初始化前，须隔离服务端口 8848 7848 9848 9849 和控制台 8080。
+x86_64 运行环境和配置已就绪。
+Nacos 正在启动，PID 11944。可运行 ./verify.sh 检查。
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+部署完成。请通过受控通道访问控制台，端口 8080。
+service 已存在，拒绝重复部署。请检查现有目录或使用 ./start.sh。
+PASS publish auth, configuration, register, discover, deregister
+本实例已停止。
+Nacos 正在启动，PID 13999。可运行 ./verify.sh 检查。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+PASS restart auth, configuration, register, discover, deregister
+本实例已停止。
+PASS x86_64
+
+== Nacos 三节点与 MySQL ==
+四个独立命名空间已准备
+SSH 两台主机指纹及普通账号授权通过
+8.4.13	1
+MySQL 新库、TLS 和仅限三台来源的读写账号通过
+首次初始化前，须隔离服务端口 8848 7848 9848 9849 和控制台 8080。
+aarch64 运行环境和配置已就绪。
+正在分发到 192.0.2.12 ...
+aarch64 运行环境和配置已就绪。
+正在分发到 192.0.2.13 ...
+aarch64 运行环境和配置已就绪。
+Nacos 正在启动，PID 156。可运行 ./verify.sh 检查。
+Nacos 正在启动，PID 131。可运行 ./verify.sh 检查。
+Nacos 正在启动，PID 132。可运行 ./verify.sh 检查。
+已验证管理员 nacos 登录。初始密码仅保存在部署机 ./initial-password，请妥善保管并及时轮换。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+本机 Nacos 8848 和控制台 8080 已就绪，匿名管理请求已被拒绝。
+管理接口确认三台指定成员均为 UP。
+部署完成。请通过受控通道访问控制台，端口 8080。
+MySQL 已确认三个不同 IP 的业务账号 TLS 会话
+192.0.2.11 确认三成员 UP、共享令牌及配置跨节点可读
+192.0.2.12 确认三成员 UP、共享令牌及配置跨节点可读
+192.0.2.13 确认三成员 UP、共享令牌及配置跨节点可读
+本实例已停止。
+本实例已停止。
+本实例已停止。
+PASS Nacos 三节点分发、MySQL TLS、鉴权、成员状态、配置读写及停机

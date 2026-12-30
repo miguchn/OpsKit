@@ -1,7 +1,13 @@
 # Original internal deployment archive: never publish before review
 /components/redis/redis-toolv6.2.21.zip
+
+# 本地离线包、历史分卷和部署目录不进入 Git。
+/components/*/*.zip
+/components/*/parts/
+*.zip.part*
 /components/redis/redis/
+/components/nacos/nacos/
+/components/nginx-keepalived/nginx-keepalived/
 
 .DS_Store
-
-!/components/redis/redis-6.2.21-offline.zip
+__pycache__/

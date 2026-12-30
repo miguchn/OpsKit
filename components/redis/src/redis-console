@@ -1,0 +1,18 @@
+#!/bin/bash
+set +x
+set -e
+cd "$(dirname "$0")"
+unset REDISCLI_AUTH
+while read -r key value; do
+  case "$key" in
+    port) port=$value ;;
+    requirepass)
+      if [[ $value == \"*\" ]]; then
+        value=${value:1:${#value}-2}
+        value=${value//\\\"/\"}
+        value=${value//\\\\/\\}
+      fi
+      export REDISCLI_AUTH="$value" ;;
+  esac
+done < config/redis.conf
+exec bin/redis-cli -p "$port"

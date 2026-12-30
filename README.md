@@ -6,21 +6,36 @@ OpsKit 把安装和验证中间件所需的文件整理成独立的离线包。�
 
 ## 可用组件
 
-| 组件 | 版本 | 部署方式 | 离线包 | 文档 |
+在下表下载所需组件的 **ZIP 和 SHA-256 校验文件**，将两者放入同一目录后带入内网。每个 ZIP 都包含 Linux x86_64 和 aarch64 运行文件，具体发行版要求见安装说明。
+
+| 组件 | 版本 | 部署方式 | GitHub Releases | 文档 |
 | --- | --- | --- | --- | --- |
-| Redis | 6.2.21 | 单节点、单机六节点、三机六节点 | [下载 ZIP](components/redis/redis-6.2.21-offline.zip) | [安装说明](components/redis/安装说明.md) |
+| Redis | 6.2.21 | 单节点、单机六节点、三机六节点 | [下载 ZIP](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip) · [SHA-256](https://github.com/miguchn/OpsKit/releases/download/redis-6.2.21/redis-6.2.21-offline.zip.sha256) | [安装说明](components/redis/安装说明.md) |
+| Nginx + Keepalived | 1.30.9 + 2.4.3 | 单机反向代理、双机单播 VRRP 与 VIP | [下载 ZIP](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip) · [SHA-256](https://github.com/miguchn/OpsKit/releases/download/nginx-1.30.9-keepalived-2.4.3/nginx-1.30.9-keepalived-2.4.3-offline.zip.sha256) | [安装说明](components/nginx-keepalived/安装说明.md) |
+| Nacos | 3.3.1 OpsKit 修订版 1 | 单机内置 Derby、三机共享 MySQL | [下载 ZIP](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit1/nacos-3.3.1-opskit1-offline.zip) · [SHA-256](https://github.com/miguchn/OpsKit/releases/download/nacos-3.3.1-opskit1/nacos-3.3.1-opskit1-offline.zip.sha256) | [安装说明](components/nacos/安装说明.md) · [依赖核验](components/nacos/reports/README.md) |
+
+完整离线包按组件独立发布到 [GitHub Releases](https://github.com/miguchn/OpsKit/releases)。克隆仓库或下载 GitHub 自动生成的 `Source code` 仅获取脚本、模板、校验值和维护资料。Nacos 已内置 Temurin 21 JRE，修订范围见 [依赖锁](tools/nacos-deps.lock)。
 
 ## 快速开始
 
-以 Redis 为例，先按安装说明核对操作系统、CPU 架构和系统工具，校验压缩包的 SHA-256，再将它放到内网服务器的空目录中。
+以 Redis 为例，先按安装说明核对操作系统、CPU 架构和系统工具。在内网服务器的空目录中放好两个下载文件，执行以下命令。校验通过后才会解压和启动安装脚本。
 
 ```bash
-unzip redis-6.2.21-offline.zip
-cd redis
+sha256sum -c redis-6.2.21-offline.zip.sha256 &&
+unzip redis-6.2.21-offline.zip &&
+cd redis &&
 ./setup.sh
 ```
 
 选择三机集群时，在其中一台服务器上输入三台主机的 IP，按提示完成 SSH 授权和分发。脚本会启动六个实例、创建三主三从集群，并检查六个节点的状态和全部 16384 个槽位。已有数据的实例请按组件说明重启，避免重复初始化。
+
+### Nginx 双机与 Nacos 三机
+
+在部署机按组件说明校验、解压后运行 `./setup.sh`。这两个组件复用已有的 SSH 公钥授权和已核验的主机指纹，不修改用户的 SSH 配置。各节点使用相同的绝对安装路径。远端仅准备好可写父目录，不要预建安装目录。脚本会通过 SSH 传输清单中的文件和该节点配置，逐机校验并准备，全部就绪后再启动。各节点独立选择架构。
+
+双机网关须预留 VIP 和 VRID，允许两端收发 IP 协议 112。Nacos 集群须预先导入空库表结构并准备可信的 MySQL TLS 证书。两者默认 HTTP 端口均为 8080，同机运行请调整其中一个。已有实例用 `./start.sh`、`./verify.sh` 和 `./stop.sh` 管理。安装过程不会替你修改防火墙或配置开机自启。
+
+参阅[构建与安全核验](tools/README.md)和[验收记录](tests/README.md)。分发时请以独立可信渠道提供的校验值为准。
 
 ## 离线包规范
 
@@ -35,4 +50,4 @@ cd redis
 
 ## 使用与分发
 
-请勿提交部署后生成的配置、密钥或数据目录。第三方软件遵循各自的许可证，Redis 许可证见压缩包内的 `redis/COPYING`。
+请勿提交部署后生成的配置、密钥或数据目录。第三方软件遵循各自的许可证，Redis 许可证见压缩包内的 `redis/COPYING`。网关的许可证在 `licenses/`，Nacos 和 Temurin 的许可证随各自的归档保留。

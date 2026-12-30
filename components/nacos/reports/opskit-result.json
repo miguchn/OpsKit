@@ -1,0 +1,1930 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "opskit-osv-scanner.json",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "ch.qos.logback:logback-classic",
+            "version": "1.5.38",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/ch.qos.logback:logback-classic@1.5.38"
+          }
+        },
+        {
+          "package": {
+            "name": "ch.qos.logback:logback-core",
+            "version": "1.5.38",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/ch.qos.logback:logback-core@1.5.38"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:default-auth-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:default-auth-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:default-control-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:default-control-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:logback-adapter",
+            "version": "1.1.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:logback-adapter@1.1.5"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-ai",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-ai@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-ai-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-ai-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-ai-registry-adaptor",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-ai-registry-adaptor@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-api",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-api@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-auth",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-auth@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-auth-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-auth-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-bootstrap",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-bootstrap@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-client",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-client@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-client-basic",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-client-basic@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-cmdb",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-cmdb@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-common",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-common@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-config",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-config@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-config-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-config-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-consistency",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-consistency@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-console",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-console@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-control-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-control-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-copilot",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-copilot@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-core",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-core@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-custom-environment-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-custom-environment-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin-base",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin-base@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin-derby",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin-derby@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin-mysql",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin-mysql@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin-oracle",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin-oracle@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-datasource-plugin-postgresql",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-datasource-plugin-postgresql@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-default-ai-importer-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-default-ai-importer-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-default-ai-pipeline-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-default-ai-pipeline-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-default-ai-trace-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-default-ai-trace-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-default-ai-vector-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-default-ai-vector-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-dns",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-dns@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-encryption-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-encryption-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-istio",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-istio@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-k8s-sync",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-k8s-sync@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-ldap-auth-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-ldap-auth-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-lock",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-lock@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-log4j2-adapter",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-log4j2-adapter@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-logback-adapter-12",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-logback-adapter-12@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-maintainer-client",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-maintainer-client@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-naming",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-naming@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-oidc-auth-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-oidc-auth-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-persistence",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-persistence@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-prometheus",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-prometheus@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-server",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-server@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-sys",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-sys@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-trace-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-trace-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alibaba.nacos:nacos-visibility-plugin",
+            "version": "3.3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alibaba.nacos:nacos-visibility-plugin@3.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alipay.sofa:jraft-core",
+            "version": "1.4.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alipay.sofa:jraft-core@1.4.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.alipay.sofa:rpc-grpc-impl",
+            "version": "1.4.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.alipay.sofa:rpc-grpc-impl@1.4.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.apicatalog:titanium-jcs",
+            "version": "1.1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.apicatalog:titanium-jcs@1.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.apicatalog:titanium-json-ld",
+            "version": "1.7.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.apicatalog:titanium-json-ld@1.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.apicatalog:titanium-rdf-api",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.apicatalog:titanium-rdf-api@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.apicatalog:titanium-rdf-n-quads",
+            "version": "1.0.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.apicatalog:titanium-rdf-n-quads@1.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.caucho:hessian",
+            "version": "4.0.63",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.caucho:hessian@4.0.63"
+          }
+        },
+        {
+          "package": {
+            "name": "com.ethlo.time:itu",
+            "version": "1.14.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.ethlo.time:itu@1.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-annotations",
+            "version": "2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core:jackson-annotations@2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-core",
+            "version": "2.21.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core:jackson-core@2.21.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-databind",
+            "version": "2.21.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core:jackson-databind@2.21.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+            "version": "2.21.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.dataformat:jackson-dataformat-yaml@2.21.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+            "version": "2.21.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml:classmate",
+            "version": "1.7.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml:classmate@1.7.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.github.victools:jsonschema-generator",
+            "version": "4.38.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.github.victools:jsonschema-generator@4.38.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.github.victools:jsonschema-module-jackson",
+            "version": "4.38.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.github.victools:jsonschema-module-jackson@4.38.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.android:annotations",
+            "version": "4.1.1.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.android:annotations@4.1.1.4"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.api.grpc:proto-google-common-protos",
+            "version": "2.17.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.api.grpc:proto-google-common-protos@2.17.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.findbugs:jsr305",
+            "version": "3.0.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.findbugs:jsr305@3.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.gson:gson",
+            "version": "2.11.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.gson:gson@2.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.gson:gson",
+            "version": "2.13.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.gson:gson@2.13.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.errorprone:error_prone_annotations",
+            "version": "2.48.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.errorprone:error_prone_annotations@2.48.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:failureaccess",
+            "version": "1.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava:failureaccess@1.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:guava",
+            "version": "33.7.2-android",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava:guava@33.7.2-android"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:listenablefuture",
+            "version": "9999.0-empty-to-avoid-conflict-with-guava",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.j2objc:j2objc-annotations",
+            "version": "3.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.j2objc:j2objc-annotations@3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.protobuf:protobuf-java",
+            "version": "3.25.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.protobuf:protobuf-java@3.25.5"
+          }
+        },
+        {
+          "package": {
+            "name": "com.lmax:disruptor",
+            "version": "3.3.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.lmax:disruptor@3.3.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.mysql:mysql-connector-j",
+            "version": "8.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.mysql:mysql-connector-j@8.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.networknt:json-schema-validator",
+            "version": "2.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.networknt:json-schema-validator@2.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.nimbusds:content-type",
+            "version": "2.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.nimbusds:content-type@2.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.nimbusds:lang-tag",
+            "version": "1.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.nimbusds:lang-tag@1.7"
+          }
+        },
+        {
+          "package": {
+            "name": "com.nimbusds:nimbus-jose-jwt",
+            "version": "9.37.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.nimbusds:nimbus-jose-jwt@9.37.4"
+          }
+        },
+        {
+          "package": {
+            "name": "com.nimbusds:oauth2-oidc-sdk",
+            "version": "11.10.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.nimbusds:oauth2-oidc-sdk@11.10.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:logging-interceptor",
+            "version": "4.12.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3:logging-interceptor@4.12.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:okhttp",
+            "version": "5.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3:okhttp@5.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:okhttp-jvm",
+            "version": "5.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3:okhttp-jvm@5.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okio:okio",
+            "version": "3.16.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okio:okio@3.16.4"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okio:okio-jvm",
+            "version": "3.16.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okio:okio-jvm@3.16.4"
+          }
+        },
+        {
+          "package": {
+            "name": "com.zaxxer:HikariCP",
+            "version": "3.4.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.zaxxer:HikariCP@3.4.2"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-codec:commons-codec",
+            "version": "1.19.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-codec:commons-codec@1.19.0"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-collections:commons-collections",
+            "version": "3.2.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-collections:commons-collections@3.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-io:commons-io",
+            "version": "2.14.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-io:commons-io@2.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-logging:commons-logging",
+            "version": "1.3.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-logging:commons-logging@1.3.6"
+          }
+        },
+        {
+          "package": {
+            "name": "dnsjava:dnsjava",
+            "version": "3.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/dnsjava:dnsjava@3.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.agentscope:agentscope-core",
+            "version": "2.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.agentscope:agentscope-core@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.agentscope:agentscope-extensions-model-dashscope",
+            "version": "2.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.agentscope:agentscope-extensions-model-dashscope@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.agentscope:agentscope-extensions-studio",
+            "version": "2.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.agentscope:agentscope-extensions-studio@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.dropwizard.metrics:metrics-core",
+            "version": "4.0.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.dropwizard.metrics:metrics-core@4.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "io.envoyproxy.controlplane:api",
+            "version": "0.1.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.envoyproxy.controlplane:api@0.1.27"
+          }
+        },
+        {
+          "package": {
+            "name": "io.github.bonede:tree-sitter",
+            "version": "0.24.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.github.bonede:tree-sitter@0.24.4"
+          }
+        },
+        {
+          "package": {
+            "name": "io.github.bonede:tree-sitter-bash",
+            "version": "0.23.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.github.bonede:tree-sitter-bash@0.23.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-api",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-api@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-context",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-context@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-core",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-core@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-inprocess",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-inprocess@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-netty-shaded",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-netty-shaded@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-protobuf",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-protobuf@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-protobuf-lite",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-protobuf-lite@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-stub",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-stub@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.grpc:grpc-util",
+            "version": "1.81.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.grpc:grpc-util@1.81.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.gsonfire:gson-fire",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.gsonfire:gson-fire@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.kubernetes:client-java",
+            "version": "22.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.kubernetes:client-java@22.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.kubernetes:client-java-api",
+            "version": "22.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.kubernetes:client-java-api@22.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.kubernetes:client-java-proto",
+            "version": "22.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.kubernetes:client-java-proto@22.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-commons",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-commons@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-core",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-core@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-jakarta9",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-jakarta9@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-observation",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-observation@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-registry-elastic",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-registry-elastic@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-registry-influx",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-registry-influx@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-registry-prometheus",
+            "version": "1.16.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer:micrometer-registry-prometheus@1.16.9"
+          }
+        },
+        {
+          "package": {
+            "name": "io.modelcontextprotocol.sdk:mcp",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.modelcontextprotocol.sdk:mcp@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "io.modelcontextprotocol.sdk:mcp-core",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.modelcontextprotocol.sdk:mcp-core@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "io.modelcontextprotocol.sdk:mcp-json-jackson2",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.modelcontextprotocol.sdk:mcp-json-jackson2@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations-support",
+            "version": "2.33.0-alpha",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations-support@2.33.0-alpha"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api",
+            "version": "2.33.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.instrumentation:opentelemetry-instrumentation-api@2.33.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api-incubator",
+            "version": "2.33.0-alpha",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.instrumentation:opentelemetry-instrumentation-api-incubator@2.33.0-alpha"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.instrumentation:opentelemetry-reactor-3.1",
+            "version": "2.33.0-alpha",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.instrumentation:opentelemetry-reactor-3.1@2.33.0-alpha"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.semconv:opentelemetry-semconv",
+            "version": "1.44.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.semconv:opentelemetry-semconv@1.44.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry.semconv:opentelemetry-semconv-incubating",
+            "version": "1.44.0-alpha",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry.semconv:opentelemetry-semconv-incubating@1.44.0-alpha"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-api",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-api@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-api-incubator",
+            "version": "1.67.0-alpha",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-api-incubator@1.67.0-alpha"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-common",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-common@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-context",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-context@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-exporter-common",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-exporter-common@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-exporter-otlp",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-exporter-otlp@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-exporter-otlp-common",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-exporter-otlp-common@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-exporter-sender-okhttp",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-exporter-sender-okhttp@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk-common",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk-common@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk-logs",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk-logs@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk-metrics",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk-metrics@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.opentelemetry:opentelemetry-sdk-trace",
+            "version": "1.67.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.opentelemetry:opentelemetry-sdk-trace@1.67.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.perfmark:perfmark-api",
+            "version": "0.27.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.perfmark:perfmark-api@0.27.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.projectreactor:reactor-core",
+            "version": "3.8.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.projectreactor:reactor-core@3.8.8"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-config",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-config@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-core",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-core@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-exposition-formats",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-exposition-formats@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-exposition-textformats",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-exposition-textformats@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-model",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-model@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.prometheus:prometheus-metrics-tracer-common",
+            "version": "1.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.prometheus:prometheus-metrics-tracer-common@1.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "io.socket:engine.io-client",
+            "version": "2.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.socket:engine.io-client@2.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.socket:socket.io-client",
+            "version": "2.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.socket:socket.io-client@2.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "io.swagger:swagger-annotations",
+            "version": "1.6.14",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.swagger:swagger-annotations@1.6.14"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.annotation:jakarta.annotation-api",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.annotation:jakarta.annotation-api@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.json:jakarta.json-api",
+            "version": "2.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.json:jakarta.json-api@2.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.ws.rs:jakarta.ws.rs-api",
+            "version": "4.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.ws.rs:jakarta.ws.rs-api@4.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "javax.annotation:javax.annotation-api",
+            "version": "1.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/javax.annotation:javax.annotation-api@1.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "net.java.dev.jna:jna",
+            "version": "5.14.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.java.dev.jna:jna@5.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "net.minidev:accessors-smart",
+            "version": "2.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.minidev:accessors-smart@2.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "net.minidev:json-smart",
+            "version": "2.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.minidev:json-smart@2.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.commons:commons-collections4",
+            "version": "4.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.commons:commons-collections4@4.4"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.commons:commons-compress",
+            "version": "1.26.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.commons:commons-compress@1.26.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.commons:commons-lang3",
+            "version": "3.19.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.commons:commons-lang3@3.19.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.derby:derby",
+            "version": "10.17.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.derby:derby@10.17.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.derby:derbyshared",
+            "version": "10.17.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.derby:derbyshared@10.17.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.derby:derbytools",
+            "version": "10.17.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.derby:derbytools@10.17.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents.client5:httpclient5",
+            "version": "5.6.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents.client5:httpclient5@5.6.4"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents.core5:httpcore5",
+            "version": "5.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents.core5:httpcore5@5.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents.core5:httpcore5-h2",
+            "version": "5.4.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents.core5:httpcore5-h2@5.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.logging.log4j:log4j-api",
+            "version": "2.25.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.logging.log4j:log4j-api@2.25.5"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.logging.log4j:log4j-to-slf4j",
+            "version": "2.25.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.logging.log4j:log4j-to-slf4j@2.25.5"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-core",
+            "version": "11.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed:tomcat-embed-core@11.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-el",
+            "version": "11.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed:tomcat-embed-el@11.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-websocket",
+            "version": "11.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed:tomcat-embed-websocket@11.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat:tomcat-annotations-api",
+            "version": "11.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat:tomcat-annotations-api@11.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.aspectj:aspectjweaver",
+            "version": "1.9.25.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.aspectj:aspectjweaver@1.9.25.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.bitbucket.b_c:jose4j",
+            "version": "0.9.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bitbucket.b_c:jose4j@0.9.6"
+          }
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcpkix-jdk18on",
+            "version": "1.85",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle:bcpkix-jdk18on@1.85"
+          }
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcprov-jdk18on",
+            "version": "1.85",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle:bcprov-jdk18on@1.85"
+          }
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcutil-jdk18on",
+            "version": "1.85",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle:bcutil-jdk18on@1.85"
+          }
+        },
+        {
+          "package": {
+            "name": "org.codehaus.mojo:animal-sniffer-annotations",
+            "version": "1.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.codehaus.mojo:animal-sniffer-annotations@1.27"
+          }
+        },
+        {
+          "package": {
+            "name": "org.eclipse.parsson:parsson",
+            "version": "1.1.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.eclipse.parsson:parsson@1.1.8"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hdrhistogram:HdrHistogram",
+            "version": "2.2.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hdrhistogram:HdrHistogram@2.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jctools:jctools-core",
+            "version": "2.1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jctools:jctools-core@2.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib",
+            "version": "2.2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin:kotlin-stdlib@2.2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+            "version": "2.2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin:kotlin-stdlib-jdk7@2.2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+            "version": "2.2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin:kotlin-stdlib-jdk8@2.2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains:annotations",
+            "version": "13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains:annotations@13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.json:json",
+            "version": "20260719",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.json:json@20260719"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jspecify:jspecify",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jspecify:jspecify@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.latencyutils:LatencyUtils",
+            "version": "2.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.latencyutils:LatencyUtils@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm",
+            "version": "6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm:asm@6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.postgresql:postgresql",
+            "version": "42.7.12",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.postgresql:postgresql@42.7.12"
+          }
+        },
+        {
+          "package": {
+            "name": "org.reactivestreams:reactive-streams",
+            "version": "1.0.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.reactivestreams:reactive-streams@1.0.4"
+          }
+        },
+        {
+          "package": {
+            "name": "org.rocksdb:rocksdbjni",
+            "version": "8.10.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.rocksdb:rocksdbjni@8.10.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:jcl-over-slf4j",
+            "version": "2.0.20",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j:jcl-over-slf4j@2.0.20"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:jul-to-slf4j",
+            "version": "2.0.20",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j:jul-to-slf4j@2.0.20"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:log4j-over-slf4j",
+            "version": "2.0.20",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j:log4j-over-slf4j@2.0.20"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:slf4j-api",
+            "version": "2.0.13",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j:slf4j-api@2.0.13"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-actuator",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-actuator@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-actuator-autoconfigure@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-autoconfigure",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-autoconfigure@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-health",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-health@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-http-converter",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-http-converter@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jackson",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-jackson@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jarmode-tools",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-jarmode-tools@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jdbc",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-jdbc@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-micrometer-metrics",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-micrometer-metrics@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-micrometer-observation",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-micrometer-observation@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-persistence",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-persistence@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-security",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-security@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-servlet",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-servlet@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-sql",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-sql@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-tomcat",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-tomcat@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-transaction",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-transaction@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-web-server",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-web-server@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-webmvc",
+            "version": "4.0.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot:spring-boot-webmvc@4.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-config",
+            "version": "7.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security:spring-security-config@7.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-core",
+            "version": "7.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security:spring-security-core@7.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-crypto",
+            "version": "7.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security:spring-security-crypto@7.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-web",
+            "version": "7.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security:spring-security-web@7.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-aop",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-aop@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-beans",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-beans@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-context",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-context@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-core",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-core@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-expression",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-expression@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-jdbc",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-jdbc@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-tx",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-tx@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-web",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-web@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-webmvc",
+            "version": "7.0.11",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework:spring-webmvc@7.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "org.xerial:sqlite-jdbc",
+            "version": "3.50.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.xerial:sqlite-jdbc@3.50.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.yaml:snakeyaml",
+            "version": "2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.yaml:snakeyaml@2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "tools.jackson.core:jackson-core",
+            "version": "3.1.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/tools.jackson.core:jackson-core@3.1.7"
+          }
+        },
+        {
+          "package": {
+            "name": "tools.jackson.core:jackson-databind",
+            "version": "3.1.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/tools.jackson.core:jackson-databind@3.1.7"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
